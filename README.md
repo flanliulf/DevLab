@@ -6,7 +6,7 @@
 
 | 一级目录 | 收录范围 | 现有内容 |
 |---|---|---|
-| [agents/](agents/) | AI coding agent：选型、多 agent 运行与编排、agent 工作台 | [herdr 实施手册](agents/herdr/herdr-完整实施手册-最终版.md)、[基于 pi 的多 agent 工作台方案](agents/pi-workbench/README.md)、[交付项目云端运维 Agent 化](agents/delivery-ops-agent/README.md) |
+| [agents/](agents/) | AI coding agent：选型、多 agent 运行与编排、agent 工作台 | [herdr 实施手册](agents/herdr/herdr-完整实施手册-最终版.md)、[基于 pi 的多 agent 工作台方案](agents/pi-workbench/README.md)、[交付项目云端运维 Agent 化](agents/delivery-ops-agent/README.md)、[Orca 源码研究](agents/orca/README.md) |
 | [remote-dev/](remote-dev/) | 远程开发与多机协作：SSH/网络、远程桌面、跨机文件和剪贴板 | [一台 Mac 掌控另一台 Mac](remote-dev/一台Mac掌控另一台Mac/一台Mac掌控另一台Mac.md) |
 
 下面几个一级目录先不建，等有内容时再按这个划分加：
@@ -31,3 +31,4 @@
 - herdr 上游已迁到 `herdrdev/herdr`，最新稳定版 v0.9.3（2026-09-29）。手册里写的还是 v0.9.1，落地前先核对。
 - `agents/pi-workbench` 目前是方案阶段，下一步见其中第 5 节 P0。
 - `agents/delivery-ops-agent` 是调研与设计阶段（2026-12-05），方向已定为“Agent 外化、脚本内化”，尚未开始实现。
+- `agents/orca` 是 DeepWiki 式源码研究（2026-12-10），对应 stablyai/orca v1.4.301 和本机安装版本；源码克隆在 `~/Repos/orca-research/orca`。上游几乎每天发版，复用前先核对版本。
