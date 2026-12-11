@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>回栈 · 多端会话工作台 | 交互演示</title>
+    <link rel="stylesheet" href="workbench.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <script defer src="workbench.js"></script>
+    <script defer src="field-notes.js"></script>
+    <script defer src="dashboard.js"></script>
+  </head>
+  <body>
+    <header id="sim" aria-label="演示控制"></header>
+    <div id="app"></div>
+    <dialog aria-labelledby="modalTitle" id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript>请允许本地 JavaScript 以运行交互演示。</noscript>
+  </body>
+</html>
