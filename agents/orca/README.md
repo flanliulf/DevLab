@@ -3,7 +3,8 @@
 > 调研日期：2026-12-10
 > 研究对象：[stablyai/orca](https://github.com/stablyai/orca) `v1.4.301`（commit `0d58262`，2026-12-09 发布），MIT 协议
 > 本机对照：`/Applications/Orca.app` 1.4.301（arm64）。编译产物记录的 commit 与上游标签一致，源码行号可以直接对应本机行为。
-> 源码位置：`~/Repos/orca-research/orca`，分支 `research/v1.4.301`（基于 tag 新建，只读研究用）
+
+> **本机源码仓库**　`/Users/fancyliu/ai_sourcecode_space/orca`，克隆时检出 `main`。复核本文请使用标签 `v1.4.301`。
 
 Orca 是一个“agent IDE + bot 舰队”：它自己不提供模型，而是把用户已有的 Claude Code、Codex、OpenCode、Pi 等 CLI agent 当作工人，围绕它们补上工作区隔离、终端托管、Chat UI、评审、多 agent 编排、远程运行和手机端。本专题用类似 DeepWiki 的方式，按子系统逐页拆解它的实现。
 
@@ -73,11 +74,11 @@ plutil -p /Applications/Orca.app/Contents/Info.plist | grep CFBundleShortVersion
 ```
 
 ```bash
-git -C ~/Repos/orca-research/orca fetch --tags origin
+git -C /Users/fancyliu/ai_sourcecode_space/orca fetch --tags origin
 ```
 
 ```bash
-git -C ~/Repos/orca-research/orca switch -c research/v<新版本号> v<新版本号>
+git -C /Users/fancyliu/ai_sourcecode_space/orca switch -c research/v<新版本号> v<新版本号>
 ```
 
 然后用 `git diff v1.4.301..v<新版本号> --stat -- <关心的目录>` 查看相关子系统的变化，再更新对应页面。

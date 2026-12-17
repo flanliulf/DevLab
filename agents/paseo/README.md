@@ -1,6 +1,8 @@
 # Paseo 源码研究（Paseo Source Study）
 
-调研日期为 2026-12-11。研究基线为 `getpaseo/paseo` 的发布标签 `v0.20.3`，提交 `8fab148489763598fcc7fbf32ec7c0b035861592`。本机源码位于 `~/Repos/paseo-research/paseo`。Paseo 自有代码采用 Apache-2.0，随附第三方组件沿用各自许可。[上游许可证](https://github.com/getpaseo/paseo/blob/8fab148489763598fcc7fbf32ec7c0b035861592/LICENSE#L1-L8)
+调研日期为 2026-12-11。研究基线为 `getpaseo/paseo` 的发布标签 `v0.20.3`，提交 `8fab148489763598fcc7fbf32ec7c0b035861592`。Paseo 自有代码采用 Apache-2.0，随附第三方组件沿用各自许可。[上游许可证](https://github.com/getpaseo/paseo/blob/8fab148489763598fcc7fbf32ec7c0b035861592/LICENSE#L1-L8)
+
+> **本机源码仓库**　`/Users/fancyliu/ai_sourcecode_space/paseo`，克隆时检出 `main`。复核本文请使用标签 `v0.20.3`。
 
 Paseo 把运行位置和操作界面分开。Agent 运行在装有 daemon 的电脑上。人在另一台电脑或手机上发消息、看进度、恢复对话时，客户端连接回执行主机。桌面和终端入口也使用这套主机服务。[产品入口](https://github.com/getpaseo/paseo/blob/8fab148489763598fcc7fbf32ec7c0b035861592/README.md#L81-L116) · [代码包分工](https://github.com/getpaseo/paseo/blob/8fab148489763598fcc7fbf32ec7c0b035861592/README.md#L195-L204)
 

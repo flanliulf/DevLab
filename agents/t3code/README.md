@@ -1,6 +1,8 @@
 # T3 Code 源码研究（T3 Code Source Study）
 
-调研日期为 2026-12-11。研究对象为 [pingdotgg/t3code](https://github.com/pingdotgg/t3code) 的发布标签 [v0.1.15](https://github.com/pingdotgg/t3code/releases/tag/v0.1.15)，固定提交为 `4a68c84103da3859d8b363a009216590b1b795ed`。本机源码位于 `~/Repos/t3code-research/t3code`。仓库的根许可证为 MIT。该提交内 `apps/server/package.json` 的版本字段仍为 `0.1.14`，下文源码链接使用标签实际指向的提交。[许可证](https://github.com/pingdotgg/t3code/blob/4a68c84103da3859d8b363a009216590b1b795ed/LICENSE#L1-L13)、[服务端包清单](https://github.com/pingdotgg/t3code/blob/4a68c84103da3859d8b363a009216590b1b795ed/apps/server/package.json#L1-L8)
+调研日期为 2026-12-11。研究对象为 [pingdotgg/t3code](https://github.com/pingdotgg/t3code) 的发布标签 [v0.1.15](https://github.com/pingdotgg/t3code/releases/tag/v0.1.15)，固定提交为 `4a68c84103da3859d8b363a009216590b1b795ed`。仓库的根许可证为 MIT。该提交内 `apps/server/package.json` 的版本字段仍为 `0.1.14`，下文源码链接使用标签实际指向的提交。[许可证](https://github.com/pingdotgg/t3code/blob/4a68c84103da3859d8b363a009216590b1b795ed/LICENSE#L1-L13)、[服务端包清单](https://github.com/pingdotgg/t3code/blob/4a68c84103da3859d8b363a009216590b1b795ed/apps/server/package.json#L1-L8)
+
+> **本机源码仓库**　`/Users/fancyliu/ai_sourcecode_space/t3code`，克隆时检出 `main`。复核本文请使用标签 `v0.1.15`。
 
 T3 Code 把多个编码 Agent 接进同一个工作台。可以坐在电脑前发起任务，在手机上接着看输出或审批。要弄清「接着工作」具体意味着什么，需要分别核对应用线程保存在哪台主机、服务商能否续接原生对话、工作区文件是否已经迁移。[产品入口](https://github.com/pingdotgg/t3code/blob/4a68c84103da3859d8b363a009216590b1b795ed/README.md#L24-L38)、[跨机继续](https://github.com/pingdotgg/t3code/blob/4a68c84103da3859d8b363a009216590b1b795ed/docs/user/remote-access.md#L103-L119)
 

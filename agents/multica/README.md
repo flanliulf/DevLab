@@ -1,6 +1,8 @@
 # Multica 源码研究（Multica Source Study）
 
-调研日期为 2026-12-11。研究基线为 [multica-ai/multica 的 v0.14.3](https://github.com/multica-ai/multica/releases/tag/v0.14.3)，对应提交 `5258ad93a0001852ce81596c5bafcce2adaec56f`（2026-12-09）。本机源码在 `~/Repos/multica-research/multica`。正文链接固定到该提交。
+调研日期为 2026-12-11。研究基线为 [multica-ai/multica 的 v0.14.3](https://github.com/multica-ai/multica/releases/tag/v0.14.3)，对应提交 `5258ad93a0001852ce81596c5bafcce2adaec56f`（2026-12-09）。正文链接固定到该提交。
+
+> **本机源码仓库**　`/Users/fancyliu/ai_sourcecode_space/multica`，克隆时检出 `main`。复核本文请使用标签 `v0.14.3`。
 
 Multica 把团队看板和执行机器连在一起。人给工单指定 Agent，服务器把这次运行写进队列，执行机器上的 daemon 领取任务并调用对应 CLI。理解它时，先分清工单、一次执行和 CLI 原生会话：工单能继续跟进，一次执行会结束，原生会话能否恢复取决于当时的执行环境。[指派入口](https://github.com/multica-ai/multica/blob/5258ad93a0001852ce81596c5bafcce2adaec56f/server/internal/handler/issue_trigger.go#L207-L226) · [任务完成记录](https://github.com/multica-ai/multica/blob/5258ad93a0001852ce81596c5bafcce2adaec56f/server/pkg/db/queries/agent.sql#L1239-L1249) · [会话恢复条件](https://github.com/multica-ai/multica/blob/5258ad93a0001852ce81596c5bafcce2adaec56f/server/internal/handler/daemon.go#L3881-L3899)
 
