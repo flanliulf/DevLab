@@ -2,9 +2,21 @@
 
 Herdr 可以让使用者关掉查看窗口，再回来接手仍在运行的终端。要判断究竟是哪一层保住了程序，需要先看使用的是哪个客户端。TUI 稳定版由自己的后台服务持有终端；桌面 App 连接独立的 `herdr-core`，Core 也允许其他客户端附着到同一终端。两条路径需要分别核对。[TUI 的终端与持久性](https://github.com/herdrdev/herdr/blob/2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01/README.md#L29-L38) · [Core 的职责](https://github.com/herdrdev/herdr-core/blob/aa3714387d2acdc988d4a55feaebe51f4a582644/README.md#L1-L6) · [桌面 App 与 Core 的边界](https://github.com/herdrdev/herdr-app/blob/97a21d50a1d0a2aaab85bc3d80c6612352cf8e45/README.md#L60-L75)
 
+## 本机源码仓库（Local Source Repositories）
+
+2026-12-17 从 GitHub 分别克隆以下三个仓库，初始检出分支均为 `master`。按使用场景查功能，见[产品功能清单](产品功能清单.md)。与其他产品横向比较，见[功能对比矩阵](../产品功能对比矩阵.md)。
+
+| 组件 | 本机源码仓库 | 克隆时的提交 |
+| --- | --- | --- |
+| 终端界面和 TUI 后台服务 | `/Users/fancyliu/ai_sourcecode_space/herdr` | [`fc0f99a5`](https://github.com/herdrdev/herdr/commit/fc0f99a5c54e40e60270c4f91c20ebaef03bb924) |
+| 桌面 App | `/Users/fancyliu/ai_sourcecode_space/herdr-app` | [`11ca88ff`](https://github.com/herdrdev/herdr-app/commit/11ca88ff7f968cf7bb6503b9707893ebb7b53bef) |
+| App 和移动端使用的 Core 服务 | `/Users/fancyliu/ai_sourcecode_space/herdr-core` | [`0a7e36a6`](https://github.com/herdrdev/herdr-core/commit/0a7e36a674b8c9eca175cfac48331ae3c1078768) |
+
+App 和 Core 各自的 `vendor/ghostty` 子模块已按父仓库指定的提交检出。复核下方专题的源码行号时，使用对应篇目的历史版本。
+
 ## 源码基线（Source Baselines）
 
-2026-12-11 核对。三个本地克隆均在 `/Users/fancyliu/Repos/herdr-research/` 下。TUI 主体使用上游稳定发布 `v0.9.5`；Core 与 App 使用克隆时的 `master` 提交。后两者均有 Git 版本标签，研究选用的提交是开发快照。
+2026-12-11 核对时使用的三个研究克隆位于 `/Users/fancyliu/Repos/herdr-research/` 下。TUI 主体使用上游稳定发布 `v0.9.5`。Core 与 App 使用当时的 `master` 提交。后两者均有 Git 版本标签，研究选用的提交是开发快照。
 
 | 本地目录 | 使用的版本 | 如何解读 |
 | --- | --- | --- |
