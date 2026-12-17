@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" role="img" aria-labelledby="title desc">
+  <title id="title">从点击发送到看到结果</title>
+  <desc id="desc">B 发送一次请求给执行机 A，A 检查权限并记录后交给本机的官方 CLI。执行结果通过 A 返回。手机 C 只有读取权限。</desc>
+  <style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+  <rect x="0" y="0" width="960" height="354" rx="18" fill="#f3f6f9" stroke="none"/>
+  <text x="24" y="36" text-anchor="start" font-size="18" font-weight="600" fill="#435e75">客户端</text>
+  <rect x="322" y="18" width="618" height="316" rx="15" fill="#182f48" stroke="#182f48"/>
+  <text x="349" y="56" text-anchor="start" font-size="24" font-weight="650" fill="#fff">A · 执行机</text>
+  <text x="910" y="55" text-anchor="end" font-size="18" font-weight="400" fill="#cfe2f1">办公室/家里的电脑</text>
+  <rect x="20" y="71" width="185" height="119" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="112.5" y="126.5" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">B · 操作电脑</text>
+  <text x="112.5" y="155.5" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">确认发送一次</text>
+  <rect x="20" y="227" width="185" height="96" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="112.5" y="271" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">C · 手机</text>
+  <text x="112.5" y="300" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">只读查看</text>
+  <path d="M212 110H322" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M323 110H343M334 103L343 110 334 117" fill="none" stroke="#9ae8d7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="277" y="95" text-anchor="middle" font-size="18" font-weight="400" fill="#076762">发请求</text>
+  <path d="M343 167H322" fill="none" stroke="#d5e4f0" stroke-width="3"/>
+  <path d="M322 167H212" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M221 160L212 167 221 174" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="278" y="151" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">回执与结果</text>
+  <path d="M343 278H322" fill="none" stroke="#d5e4f0" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="M319 278H212" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="M221 271L212 278 221 285" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="277" y="262" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">状态更新</text>
+  <rect x="350" y="81" width="219" height="235" rx="12" fill="#dff4f0" stroke="#84c7b9"/>
+  <text x="459" y="121" text-anchor="middle" font-size="23" font-weight="650" fill="#076762">回栈后台</text>
+  <path d="M371 141H548" fill="none" stroke="#add8d1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+  <text x="459" y="179" text-anchor="middle" font-size="20" font-weight="400" fill="#182f48">核对目标和权限</text>
+  <text x="459" y="219" text-anchor="middle" font-size="20" font-weight="400" fill="#182f48">记录请求编号</text>
+  <text x="459" y="259" text-anchor="middle" font-size="20" font-weight="400" fill="#182f48">保存执行进度</text>
+  <text x="459" y="295" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">断网后可查回执</text>
+  <path d="M577 153H688" fill="none" stroke="#9ae8d7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M679 146L688 153 679 160" fill="none" stroke="#9ae8d7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="632" y="135" text-anchor="middle" font-size="18" font-weight="400" fill="#d3f9ef">投递</text>
+  <path d="M688 247H577" fill="none" stroke="#9ae8d7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M586 240L577 247 586 254" fill="none" stroke="#9ae8d7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="632" y="229" text-anchor="middle" font-size="18" font-weight="400" fill="#d3f9ef">原生事件</text>
+  <rect x="695" y="81" width="222" height="235" rx="12" fill="#fff" stroke="#fff"/>
+  <text x="806" y="121" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">官方 CLI</text>
+  <path d="M716 141H894" fill="none" stroke="#c2d3e0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+  <text x="806" y="177" text-anchor="middle" font-size="21" font-weight="600" fill="#182f48">Codex</text>
+  <text x="806" y="204" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">app-server</text>
+  <text x="806" y="252" text-anchor="middle" font-size="21" font-weight="600" fill="#182f48">Claude Code</text>
+  <text x="806" y="279" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">Agent SDK</text>
+</svg>

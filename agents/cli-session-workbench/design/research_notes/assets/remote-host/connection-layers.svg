@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="389" viewBox="0 0 960 389" role="img" aria-labelledby="title desc">
+<title id="title">从用户操作到实际网络</title>
+<desc id="desc">先分清操作目标、传输入口和网络路径。走 SSH 或 WebSocket 都要由执行机核对身份与权限。私网可直连也可经过中继。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="389" rx="18" fill="#f3f6f9" stroke="none"/>
+<rect x="20" y="16" width="920" height="62" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="480" y="56" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">B 想接回 A 上的工作区。先确认 A，再选择到达 A 的路线。</text>
+<rect x="22" y="96" width="915" height="68" rx="12" fill="#dff4f0" stroke="#88c8bd"/>
+<text x="115" y="138" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">谁能操作</text>
+<path d="M211 111v38" stroke="#b5c9d7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="375" y="137" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">A 核验设备、项目和动作</text>
+<text x="724" y="137" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">B 可按授权操作，C 只读</text>
+<rect x="22" y="179" width="915" height="68" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="115" y="221" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">怎么接入</text>
+<path d="M211 194v38" stroke="#b5c9d7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="375" y="220" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">复用已有 SSH 服务</text>
+<text x="724" y="220" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">或由 A 主动开启加密 WebSocket</text>
+<rect x="22" y="262" width="915" height="68" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="115" y="304" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">怎样到达</text>
+<path d="M211 277v38" stroke="#b5c9d7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="375" y="303" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">局域网或已有私网</text>
+<text x="724" y="303" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">Tailscale 可直连，也可中继</text>
+<text x="480" y="365" font-size="19" font-weight="600" fill="#076762" text-anchor="middle">例如，B 通过 Tailscale 访问 A 的 SSH 服务，A 仍要检查工作台授权。</text>
+</svg>

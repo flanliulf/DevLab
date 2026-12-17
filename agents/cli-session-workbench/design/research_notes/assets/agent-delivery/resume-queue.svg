@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="314" viewBox="0 0 960 314" role="img" aria-labelledby="title desc">
+  <title id="title">两种队列状态下的 Codex 冷恢复</title>
+  <desc id="desc">上游测试中，一条可调度的旧消息在恢复后运行。另一组中断后的队列恢复后仍暂停，显式启动指定项后多轮完成。</desc>
+  <style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+  <rect x="0" y="0" width="960" height="314" rx="18" fill="#f3f6f9" stroke="none"/>
+  <text x="27" y="37" text-anchor="start" font-size="18" font-weight="600" fill="#435e75">恢复前的原生队列</text>
+  <text x="342" y="37" text-anchor="start" font-size="18" font-weight="600" fill="#435e75">同一个恢复动作</text>
+  <text x="612" y="37" text-anchor="start" font-size="18" font-weight="600" fill="#435e75">上游测试观察到的结果</text>
+  <rect x="24" y="57" width="261" height="96" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="154.5" y="101" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">有一条待发消息</text>
+  <text x="154.5" y="130" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">线程尚未载入</text>
+  <rect x="24" y="175" width="261" height="96" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="154.5" y="219" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">中断后仍有排队项</text>
+  <text x="154.5" y="248" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">自动调度已暂停</text>
+  <path d="M292 105H332" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M323 98L332 105 323 112" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M292 223H332" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M323 216L332 223 323 230" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="339" y="57" width="212" height="214" rx="12" fill="#182f48" stroke="#182f48"/>
+  <text x="445" y="147" text-anchor="middle" font-size="23" font-weight="650" fill="#fff">thread/resume</text>
+  <text x="445" y="186" text-anchor="middle" font-size="18" font-weight="400" fill="#d5e4f0">未附加新提示</text>
+  <path d="M560 105H603" fill="none" stroke="#934b08" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M594 98L603 105 594 112" fill="none" stroke="#934b08" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M560 223H603" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M594 216L603 223 594 230" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="609" y="57" width="327" height="96" rx="12" fill="#fff0dc" stroke="#dfb476"/>
+  <text x="772.5" y="101" text-anchor="middle" font-size="23" font-weight="650" fill="#934b08">旧消息自动开始执行</text>
+  <text x="772.5" y="130" text-anchor="middle" font-size="18" font-weight="400" fill="#934b08">收到启动事件，最终队列清空</text>
+  <rect x="609" y="175" width="327" height="96" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="772.5" y="219" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">消息仍留在队列</text>
+  <text x="772.5" y="248" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">显式启动后，多轮陆续完成</text>
+</svg>

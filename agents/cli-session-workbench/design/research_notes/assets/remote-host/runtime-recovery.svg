@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="415" viewBox="0 0 960 415" role="img" aria-labelledby="title desc">
+<title id="title">启动和重连时何时允许写入</title>
+<desc id="desc">原机后台启动后先恢复记录、核验存活进程，再接受新的操作。B 断线时先核对 A 的重启和授权版本，恢复订阅并查旧回执，不自动重发。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="415" rx="18" fill="#f3f6f9" stroke="none"/>
+<text x="22" y="36" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">A 启动或重启</text>
+<text x="505" y="36" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">B 断线后重新接入</text>
+<rect x="21" y="51" width="433" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="237.5" y="85" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">后台进程已启动</text>
+<text x="237.5" y="112" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">先报告启动状态，暂不执行新指令</text>
+<rect x="504" y="51" width="433" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="720.5" y="85" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">恢复网络连接</text>
+<text x="720.5" y="112" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">先验证主机、设备与运行环境</text>
+<rect x="21" y="162" width="433" height="76" rx="12" fill="#fff0dc" stroke="#dfb670"/>
+<text x="237.5" y="196" font-size="22" font-weight="650" fill="#934b08" text-anchor="middle">对账并查找原进程</text>
+<text x="237.5" y="223" font-size="18" font-weight="400" fill="#934b08" text-anchor="middle">恢复失败时，拒绝尚未投递的操作</text>
+<rect x="504" y="162" width="433" height="76" rx="12" fill="#fff0dc" stroke="#dfb670"/>
+<text x="720.5" y="196" font-size="22" font-weight="650" fill="#934b08" text-anchor="middle">核对启动代次和授权版本</text>
+<text x="720.5" y="223" font-size="18" font-weight="400" fill="#934b08" text-anchor="middle">旧凭据失效时，先重新授权或核验</text>
+<path d="M237 134v18m-7-8 7 8 7-8" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M237 245v19m-7-8 7 8 7-8" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M720 134v18m-7-8 7 8 7-8" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M720 245v19m-7-8 7 8 7-8" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="21" y="274" width="433" height="76" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="237.5" y="308" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">A 已就绪</text>
+<text x="237.5" y="335" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">新指令仍要检查账号、写入权和轮次</text>
+<rect x="504" y="274" width="433" height="76" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="720.5" y="308" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">B 补读并核对原回执</text>
+<text x="720.5" y="335" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">未决请求保持待核，不自动重发</text>
+<text x="480" y="391" font-size="20" font-weight="600" fill="#182f48" text-anchor="middle">只有 A 就绪且当前授权有效，B 才能对已核实的目标发起新操作。</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="314" viewBox="0 0 960 314" role="img" aria-labelledby="title desc">
+  <title id="title">两次输入可以进入同一轮</title>
+  <desc id="desc">调用 41 与 42 分属两次操作 r1 与 r2。消息 m1、m2 均由 T1 处理，查询 r1 时重新分配 RPC 编号。</desc>
+  <style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+  <rect x="0" y="0" width="960" height="314" rx="18" fill="#f3f6f9" stroke="none"/>
+  <text x="27" y="36" text-anchor="start" font-size="18" font-weight="600" fill="#435e75">B 的两次输入</text>
+  <text x="282" y="36" text-anchor="start" font-size="18" font-weight="600" fill="#435e75">RPC 调用</text>
+  <text x="434" y="36" text-anchor="start" font-size="18" font-weight="600" fill="#435e75">操作请求</text>
+  <text x="588" y="36" text-anchor="start" font-size="18" font-weight="600" fill="#435e75">原生消息</text>
+  <text x="796" y="36" text-anchor="start" font-size="18" font-weight="600" fill="#435e75">处理轮次</text>
+  <rect x="23" y="59" width="220" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="133" y="89" text-anchor="middle" font-size="21" font-weight="600" fill="#182f48">修改登录逻辑</text>
+  <text x="133" y="117" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">发起新一轮</text>
+  <path d="M249 97H272" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M263 90L272 97 263 104" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="279" y="59" width="119" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="338" y="105" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">41</text>
+  <path d="M403 97H426" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M417 90L426 97 417 104" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="433" y="59" width="119" height="76" rx="12" fill="#dff4f0" stroke="#84c7b9"/>
+  <text x="492" y="105" text-anchor="middle" font-size="23" font-weight="650" fill="#076762">r1</text>
+  <path d="M557 97H580" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M571 90L580 97 571 104" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="587" y="59" width="119" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="646" y="105" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">m1</text>
+  <path d="M713 97H741V144" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="23" y="153" width="220" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="133" y="183" text-anchor="middle" font-size="21" font-weight="600" fill="#182f48">先别改测试</text>
+  <text x="133" y="211" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">追加到当前轮</text>
+  <path d="M249 191H272" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M263 184L272 191 263 198" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="279" y="153" width="119" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="338" y="199" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">42</text>
+  <path d="M403 191H426" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M417 184L426 191 417 198" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="433" y="153" width="119" height="76" rx="12" fill="#dff4f0" stroke="#84c7b9"/>
+  <text x="492" y="199" text-anchor="middle" font-size="23" font-weight="650" fill="#076762">r2</text>
+  <path d="M557 191H580" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M571 184L580 191 571 198" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="587" y="153" width="119" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="646" y="199" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">m2</text>
+  <path d="M713 191H741V144" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M741 144H777" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M768 137L777 144 768 151" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="784" y="59" width="153" height="170" rx="12" fill="#182f48" stroke="#182f48"/>
+  <text x="860.5" y="140" text-anchor="middle" font-size="23" font-weight="650" fill="#fff">T1</text>
+  <text x="860.5" y="169" text-anchor="middle" font-size="18" font-weight="400" fill="#d5e4f0">同一轮</text>
+  <rect x="23" y="251" width="914" height="44" rx="9" fill="#fff0dc" stroke="#e7bf82"/>
+  <text x="480" y="280" text-anchor="middle" font-size="19" font-weight="600" fill="#934b08">重连后查第一条回执时，RPC 编号可变为 43，原请求编号仍是 r1。</text>
+</svg>

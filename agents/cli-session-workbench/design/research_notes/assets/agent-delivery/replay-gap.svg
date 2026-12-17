@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="322" viewBox="0 0 960 322" role="img" aria-labelledby="title desc">
+  <title id="title">消息缺口怎样影响连续进度</title>
+  <desc id="desc">B 已应用到 100。A 以 110 为补读边界，111 和 112 为实时消息。缺少 106 时连续进度停在 105，补齐后才可推进。</desc>
+  <style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+  <rect x="0" y="0" width="960" height="322" rx="18" fill="#f3f6f9" stroke="none"/>
+  <text x="56" y="40" text-anchor="middle" font-size="18" font-weight="600" fill="#182f48">已读</text>
+  <path d="M24 56h64" fill="none" stroke="#182f48" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="446.5" y="40" text-anchor="middle" font-size="18" font-weight="600" fill="#076762">断线期间 · 补读 101–110</text>
+  <path d="M95 56h703" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="872.5" y="40" text-anchor="middle" font-size="18" font-weight="600" fill="#435e75">实时新增</text>
+  <path d="M805 56h135" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="24" y="77" width="64" height="52" rx="8" fill="#182f48" stroke="#182f48"/>
+  <text x="56" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">100</text>
+  <rect x="95" y="77" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="127" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">101</text>
+  <rect x="166" y="77" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="198" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">102</text>
+  <rect x="237" y="77" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="269" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">103</text>
+  <rect x="308" y="77" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="340" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">104</text>
+  <rect x="379" y="77" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="411" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">105</text>
+  <rect x="450" y="77" width="64" height="52" rx="8" fill="#fff0dc" stroke="#c47624"/>
+  <text x="482" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#934b08">106</text>
+  <rect x="521" y="77" width="64" height="52" rx="8" fill="#fff" stroke="#b1c3d2"/>
+  <text x="553" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#435e75">107</text>
+  <rect x="592" y="77" width="64" height="52" rx="8" fill="#fff" stroke="#b1c3d2"/>
+  <text x="624" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#435e75">108</text>
+  <rect x="663" y="77" width="64" height="52" rx="8" fill="#fff" stroke="#b1c3d2"/>
+  <text x="695" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#435e75">109</text>
+  <rect x="734" y="77" width="64" height="52" rx="8" fill="#fff" stroke="#b1c3d2"/>
+  <text x="766" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#435e75">110</text>
+  <rect x="805" y="77" width="64" height="52" rx="8" fill="#fff" stroke="#b1c3d2"/>
+  <text x="837" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#435e75">111</text>
+  <rect x="876" y="77" width="64" height="52" rx="8" fill="#fff" stroke="#b1c3d2"/>
+  <text x="908" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#435e75">112</text>
+  <path d="M24 140H443" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <text x="24" y="174" text-anchor="start" font-size="20" font-weight="600" fill="#934b08">缺少 106，连续进度停在 105。</text>
+  <rect x="24" y="209" width="64" height="52" rx="8" fill="#182f48" stroke="#182f48"/>
+  <text x="56" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">100</text>
+  <rect x="95" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="127" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">101</text>
+  <rect x="166" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="198" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">102</text>
+  <rect x="237" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="269" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">103</text>
+  <rect x="308" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="340" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">104</text>
+  <rect x="379" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="411" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">105</text>
+  <rect x="450" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="482" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">106</text>
+  <rect x="521" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="553" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">107</text>
+  <rect x="592" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="624" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">108</text>
+  <rect x="663" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="695" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">109</text>
+  <rect x="734" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="766" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">110</text>
+  <rect x="805" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="837" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">111</text>
+  <rect x="876" y="209" width="64" height="52" rx="8" fill="#dff4f0" stroke="#8ac7bb"/>
+  <text x="908" y="243" text-anchor="middle" font-size="21" font-weight="600" fill="#076762">112</text>
+  <path d="M24 272H940" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <text x="24" y="306" text-anchor="start" font-size="20" font-weight="600" fill="#076762">补齐 106 后，依次应用后面的消息，连续进度才能到 112。</text>
+  <path d="M482 135v13" fill="none" stroke="#934b08" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <text x="480" y="174" text-anchor="middle" font-size="19" font-weight="600" fill="#934b08">缺口</text>
+  <text x="716" y="174" text-anchor="middle" font-size="18" font-weight="500" fill="#435e75">后面已收到的消息先保留</text>
+</svg>

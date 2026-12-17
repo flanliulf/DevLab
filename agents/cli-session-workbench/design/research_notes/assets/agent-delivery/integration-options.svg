@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="413" viewBox="0 0 960 413" role="img" aria-labelledby="title desc">
+<title id="title">同一套工作台操作，三种接入选择</title>
+<desc id="desc">全 ACP 委托适配器转换，全原生由工作台逐家维护，混合方案直接接入两家主力并为其他 Agent 保留 ACP。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="413" rx="18" fill="#f3f6f9" stroke="none"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">接入方案</text>
+<text x="262" y="34" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">执行机 A 的工作台后台</text>
+<text x="631" y="34" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">到达 Agent 的路径</text>
+<rect x="22" y="52" width="188" height="102" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="116" y="99" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">全部走 ACP</text>
+<text x="116" y="126" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">统一协议</text>
+<path d="M217 103H250m-8-7L250 103l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="258" y="52" width="319" height="102" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="417.5" y="99" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">一个 ACP 客户端</text>
+<text x="417.5" y="126" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">按协商结果开放操作</text>
+<path d="M584 103H617m-8-7L617 103l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="625" y="52" width="312" height="102" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="781" y="93" font-size="20" font-weight="600" fill="#182f48" text-anchor="middle">现成适配器转到官方入口</text>
+<text x="781" y="127" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">或 Agent 自带 ACP</text>
+<rect x="22" y="173" width="188" height="102" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="116" y="220" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">全部原生接入</text>
+<text x="116" y="247" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">逐家维护</text>
+<path d="M217 224H250m-8-7L250 224l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="258" y="173" width="319" height="102" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="417.5" y="220" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">每家一套适配器</text>
+<text x="417.5" y="247" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">各自处理事件和权限</text>
+<path d="M584 224H617m-8-7L617 224l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="625" y="173" width="312" height="102" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="781" y="214" font-size="20" font-weight="600" fill="#182f48" text-anchor="middle">SDK、app-server 等</text>
+<text x="781" y="248" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">其他 Agent 也要逐个对接</text>
+<rect x="22" y="294" width="188" height="102" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="116" y="341" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">混合接入</text>
+<text x="116" y="368" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">回栈选择</text>
+<path d="M217 345H250m-8-7L250 345l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="258" y="294" width="319" height="102" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="417.5" y="341" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">两套原生适配器 ＋ ACP</text>
+<text x="417.5" y="368" font-size="18" font-weight="400" fill="#d5e4ef" text-anchor="middle">共用请求记录与授权检查</text>
+<path d="M584 345H617m-8-7L617 345l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="625" y="294" width="312" height="102" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="781" y="335" font-size="20" font-weight="600" fill="#182f48" text-anchor="middle">Claude 与 Codex 直接接入</text>
+<text x="781" y="369" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">其他 Agent 后续走 ACP</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="379" viewBox="0 0 960 379" role="img" aria-labelledby="title desc">
+<title id="title">撤销设备与恢复访问分开处理</title>
+<desc id="desc">设备丢失后，分别撤销在线授权、独立 SSH 入口、可选中继和历史读取权。新设备恢复阅读权后不能自动执行。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="379" rx="18" fill="#f3f6f9" stroke="none"/>
+<text x="23" y="35" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">发生的事</text>
+<text x="278" y="35" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">按授权来源分别处理</text>
+<text x="660" y="35" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">验收结果</text>
+<rect x="21" y="60" width="197" height="232" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="119.5" y="172" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">B 遗失</text>
+<text x="119.5" y="199" font-size="18" font-weight="400" fill="#d5e4ef" text-anchor="middle">由 A 撤销</text>
+<path d="M225 87H265m-8-7L265 87l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="273" y="50" width="329" height="75" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="437.5" y="83.5" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">在线控制</text>
+<text x="437.5" y="110.5" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">使旧连接和待决输入失效</text>
+<path d="M609 87H646m-8-7L646 87l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="653" y="50" width="284" height="75" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="795" y="94.5" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">旧设备不能再操作</text>
+<path d="M225 174H265m-8-7L265 174l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="273" y="137" width="329" height="75" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="437.5" y="170.5" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">SSH 和中继</text>
+<text x="437.5" y="197.5" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">撤掉专用凭据，核对清理结果</text>
+<path d="M609 174H646m-8-7L646 174l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="653" y="137" width="284" height="75" rx="12" fill="#fff0dc" stroke="#dfb670"/>
+<text x="795" y="181.5" font-size="22" font-weight="650" fill="#934b08" text-anchor="middle">未确认时显示待处理</text>
+<path d="M225 261H265m-8-7L265 261l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="273" y="224" width="329" height="75" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="437.5" y="257.5" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">历史读取</text>
+<text x="437.5" y="284.5" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">撤销读权，轮换未来数据密钥</text>
+<path d="M609 261H646m-8-7L646 261l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="653" y="224" width="284" height="75" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="795" y="268.5" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">不能获取新记录</text>
+<rect x="22" y="318" width="915" height="44" rx="10" fill="#e2ebf3" stroke="none"/>
+<text x="480" y="347" font-size="20" font-weight="600" fill="#182f48" text-anchor="middle">新电脑恢复历史读取权后，仍需单独配对，才能控制 A。</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="495" viewBox="0 0 960 495" role="img" aria-labelledby="title desc">
+  <title id="title">回执丢失时，原机与操作端各知道什么</title>
+  <desc id="desc">B 发出一次 req-001。A 持久受理后发出的回执未到达 B，A 仍可与 CLI 通信。B 重新连接后只查询原请求，由 A 返回等待审批。</desc>
+  <style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+  <rect x="0" y="0" width="960" height="495" rx="18" fill="#f3f6f9" stroke="none"/>
+  <rect x="24" y="18" width="212" height="49" rx="10" fill="#182f48" stroke="#182f48"/>
+  <text x="130" y="50" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">B · 操作电脑</text>
+  <path d="M130 68V466" fill="none" stroke="#a7bbcb" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="5 6"/>
+  <rect x="374" y="18" width="212" height="49" rx="10" fill="#182f48" stroke="#182f48"/>
+  <text x="480" y="50" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">A · 执行机</text>
+  <path d="M480 68V466" fill="none" stroke="#a7bbcb" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="5 6"/>
+  <rect x="724" y="18" width="212" height="49" rx="10" fill="#182f48" stroke="#182f48"/>
+  <text x="830" y="50" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">A 上的 CLI</text>
+  <path d="M830 68V466" fill="none" stroke="#a7bbcb" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="5 6"/>
+  <text x="305" y="101" text-anchor="middle" font-size="18" font-weight="400" fill="#076762">提交一次  req-001</text>
+  <path d="M130 114H480" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M471 107L480 114 471 121" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="375" y="130" width="210" height="41" rx="12" fill="#dff4f0" stroke="#88c8bd"/>
+  <text x="480" y="157" text-anchor="middle" font-size="19" font-weight="600" fill="#076762">已记录并受理</text>
+  <path d="M480 209H201" fill="none" stroke="#934b08" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M210 202L201 209 210 216" fill="none" stroke="#934b08" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="331" y="193" text-anchor="middle" font-size="18" font-weight="400" fill="#934b08">受理回执丢失</text>
+  <path d="M164 196l26 26m0-26-26 26" fill="none" stroke="#934b08" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect x="24" y="235" width="212" height="74" rx="12" fill="#fff0dc" stroke="#e1b879"/>
+  <text x="130" y="265" text-anchor="middle" font-size="20" font-weight="600" fill="#934b08">B 已断网</text>
+  <text x="130" y="293" text-anchor="middle" font-size="18" font-weight="400" fill="#934b08">回执待核，禁止重发</text>
+  <path d="M480 242H830" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M821 235L830 242 821 249" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="655" y="226" text-anchor="middle" font-size="18" font-weight="400" fill="#076762">原生调用仅一次</text>
+  <path d="M830 300H480" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M489 293L480 300 489 307" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="655" y="285" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">请求批准测试命令</text>
+  <path d="M31 340H928" fill="none" stroke="#adbfcd" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="384" y="321" width="192" height="38" rx="18" fill="#e4ebf2" stroke="#e4ebf2"/>
+  <text x="480" y="347" text-anchor="middle" font-size="18" font-weight="600" fill="#182f48">B 重新连接</text>
+  <path d="M130 401H480" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M471 394L480 401 471 408" fill="none" stroke="#076762" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="305" y="385" text-anchor="middle" font-size="18" font-weight="400" fill="#076762">只查 req-001 的状态</text>
+  <path d="M480 458H130" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M139 451L130 458 139 465" fill="none" stroke="#435e75" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="305" y="442" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">已接收一次，等待审批</text>
+  <rect x="527" y="374" width="389" height="89" rx="12" fill="#fff" stroke="#c2d3e0"/>
+  <text x="722" y="411" text-anchor="middle" font-size="23" font-weight="650" fill="#182f48">无需再次发送提示</text>
+  <text x="722" y="442" text-anchor="middle" font-size="18" font-weight="400" fill="#435e75">若原机也无法确认，则继续待核</text>
+</svg>

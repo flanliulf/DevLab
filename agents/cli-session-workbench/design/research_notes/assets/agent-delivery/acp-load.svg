@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="title desc">
+<title id="title">看历史和恢复会话的不同调用链</title>
+<desc id="desc">归档读取无需原机在线。所查两款适配器可通过只读扩展预览原机记录。ACP v1 的会话加载可能触及执行环境。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="450" rx="18" fill="#f3f6f9" stroke="none"/>
+<text x="24" y="33" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">只想看历史</text>
+<rect x="23" y="47" width="211" height="68" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="128.5" y="88" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">读已存归档</text>
+<path d="M242 81H287m-8-7L287 81l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="295" y="47" width="310" height="68" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="450" y="88" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">archive.read</text>
+<path d="M614 81H659m-8-7L659 81l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="668" y="47" width="269" height="68" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="802.5" y="88" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">无需 A 在线</text>
+<rect x="23" y="128" width="211" height="68" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="128.5" y="169" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">预览原机记录</text>
+<path d="M242 162H287m-8-7L287 162l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="295" y="128" width="310" height="68" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="450" y="169" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">_session/read</text>
+<path d="M614 162H659m-8-7L659 162l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="668" y="128" width="269" height="68" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="802.5" y="169" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">A 在线且扩展可用</text>
+<path d="M24 216H936" stroke="#c5d4df" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="24" y="248" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">想继续原会话，以 ACP v1 的加载操作为例</text>
+<rect x="23" y="267" width="211" height="159" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="128.5" y="342.5" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">session/load</text>
+<text x="128.5" y="369.5" font-size="18" font-weight="400" fill="#d5e4ef" text-anchor="middle">需协商支持</text>
+<path d="M242 302H287m-8-7L287 302l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M242 391H287m-8-7L287 391l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="295" y="265" width="310" height="75" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="450" y="298.5" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">claude-agent-acp</text>
+<text x="450" y="325.5" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">复用或创建 SDK 会话</text>
+<rect x="295" y="353" width="310" height="75" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="450" y="386.5" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">codex-acp</text>
+<text x="450" y="413.5" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">冷恢复可调用 thread/resume</text>
+<path d="M614 302H659m-8-7L659 302l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M614 391H659m-8-7L659 391l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="668" y="265" width="269" height="75" rx="12" fill="#fff0dc" stroke="#dfb670"/>
+<text x="802.5" y="298.5" font-size="22" font-weight="650" fill="#934b08" text-anchor="middle">回放对话</text>
+<text x="802.5" y="325.5" font-size="18" font-weight="400" fill="#934b08" text-anchor="middle">可能启动 Claude 进程</text>
+<rect x="668" y="353" width="269" height="75" rx="12" fill="#fff0dc" stroke="#dfb670"/>
+<text x="802.5" y="386.5" font-size="22" font-weight="650" fill="#934b08" text-anchor="middle">回放线程</text>
+<text x="802.5" y="413.5" font-size="18" font-weight="400" fill="#934b08" text-anchor="middle">需防旧队列自动执行</text>
+</svg>

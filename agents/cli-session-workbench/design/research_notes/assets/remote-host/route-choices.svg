@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="486" viewBox="0 0 960 486" role="img" aria-labelledby="title desc">
+<title id="title">七种互联选择如何组合</title>
+<desc id="desc">前三项是应用接入方式，专网、托管中继、WebRTC 和自建中继可分别补充网络可达性和运维选择。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="486" rx="18" fill="#f3f6f9" stroke="none"/>
+<text x="26" y="33" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">已有条件或限制</text>
+<text x="349" y="33" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">优先评估</text>
+<text x="661" y="33" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">需要另外确认</text>
+<rect x="21" y="46" width="919" height="53" rx="9" fill="#fff" stroke="none"/>
+<text x="40" y="80" font-size="19" font-weight="500" fill="#182f48" text-anchor="start">已有 SSH 命令权限</text>
+<path d="M254 72H302m-8-7L302 72l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="324" y="80" font-size="20" font-weight="650" fill="#076762" text-anchor="start">SSH 标准输入输出桥</text>
+<text x="650" y="80" font-size="18" font-weight="400" fill="#425f76" text-anchor="start">允许固定命令，核验终点</text>
+<rect x="21" y="108" width="919" height="53" rx="9" fill="#fff" stroke="none"/>
+<text x="40" y="142" font-size="19" font-weight="500" fill="#182f48" text-anchor="start">只允许指定转发</text>
+<path d="M254 134H302m-8-7L302 134l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="324" y="142" font-size="20" font-weight="650" fill="#076762" text-anchor="start">SSH 回环转发</text>
+<text x="650" y="142" font-size="18" font-weight="400" fill="#425f76" text-anchor="start">应用认证与转发回收</text>
+<rect x="21" y="170" width="919" height="53" rx="9" fill="#fff" stroke="none"/>
+<text x="40" y="204" font-size="19" font-weight="500" fill="#182f48" text-anchor="start">A 可以主动共享</text>
+<path d="M254 196H302m-8-7L302 196l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="324" y="204" font-size="20" font-weight="650" fill="#076762" text-anchor="start">加密 WebSocket</text>
+<text x="650" y="204" font-size="18" font-weight="400" fill="#425f76" text-anchor="start">限定监听地址和授权项目</text>
+<rect x="21" y="232" width="919" height="53" rx="9" fill="#dff4f0" stroke="none"/>
+<text x="40" y="266" font-size="19" font-weight="500" fill="#182f48" text-anchor="start">已有跨网私网</text>
+<path d="M254 258H302m-8-7L302 258l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="324" y="266" font-size="20" font-weight="650" fill="#076762" text-anchor="start">Tailscale ＋ 上述入口</text>
+<text x="650" y="266" font-size="18" font-weight="400" fill="#425f76" text-anchor="start">实际直连或中继路径</text>
+<rect x="21" y="294" width="919" height="53" rx="9" fill="#fff0dc" stroke="none"/>
+<text x="40" y="328" font-size="19" font-weight="500" fill="#182f48" text-anchor="start">双方只能出站</text>
+<path d="M254 320H302m-8-7L302 320l-8 7" stroke="#934b08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="324" y="328" font-size="20" font-weight="650" fill="#934b08" text-anchor="start">托管 Relay</text>
+<text x="650" y="328" font-size="18" font-weight="400" fill="#425f76" text-anchor="start">账号依赖、撤销与服务可用性</text>
+<rect x="21" y="356" width="919" height="53" rx="9" fill="#fff0dc" stroke="none"/>
+<text x="40" y="390" font-size="19" font-weight="500" fill="#182f48" text-anchor="start">需要点对点连接</text>
+<path d="M254 382H302m-8-7L302 382l-8 7" stroke="#934b08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="324" y="390" font-size="20" font-weight="650" fill="#934b08" text-anchor="start">WebRTC ＋ ICE</text>
+<text x="650" y="390" font-size="18" font-weight="400" fill="#425f76" text-anchor="start">直连失败时的 TURN 路线</text>
+<rect x="21" y="418" width="919" height="53" rx="9" fill="#fff0dc" stroke="none"/>
+<text x="40" y="452" font-size="19" font-weight="500" fill="#182f48" text-anchor="start">必须自己管理中继</text>
+<path d="M254 444H302m-8-7L302 444l-8 7" stroke="#934b08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="324" y="452" font-size="20" font-weight="650" fill="#934b08" text-anchor="start">自托管中继服务</text>
+<text x="650" y="452" font-size="18" font-weight="400" fill="#425f76" text-anchor="start">带宽、身份服务和长期维护</text>
+</svg>

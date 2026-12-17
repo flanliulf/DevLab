@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="359" viewBox="0 0 960 359" role="img" aria-labelledby="title desc">
+<title id="title">只想追加给 T1，但指令到达时 T1 已经结束</title>
+<desc id="desc">比较同一请求到达时 T1 仍活跃、已经空闲和已经换成 T2 三种情况。只有能核实仍为 T1 的情况可以尝试追加，其他两种保留草稿。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="359" rx="18" fill="#f3f6f9" stroke="none"/>
+<rect x="22" y="18" width="916" height="60" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="480" y="55" font-size="21" font-weight="600" fill="#fff" text-anchor="middle">B 选中 T1，点击追加「先别改测试」。消息到达 A 时，当前是哪一轮？</text>
+<rect x="22" y="97" width="288" height="90" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="166" y="138" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">T1 仍在运行</text>
+<text x="166" y="165" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">核对目标并绑定 T1</text>
+<text x="166" y="222" font-size="26" font-weight="600" fill="#425f76" text-anchor="middle">↓</text>
+<rect x="22" y="243" width="288" height="92" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="166" y="285" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">尝试追加给 T1</text>
+<text x="166" y="312" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">等原生消息确认</text>
+<rect x="336" y="97" width="288" height="90" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="480" y="138" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">T1 已结束</text>
+<text x="480" y="165" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">当前没有运行中的轮次</text>
+<text x="480" y="222" font-size="26" font-weight="600" fill="#425f76" text-anchor="middle">↓</text>
+<rect x="336" y="243" width="288" height="92" rx="12" fill="#fff0dc" stroke="#dfb670"/>
+<text x="480" y="285" font-size="22" font-weight="650" fill="#934b08" text-anchor="middle">保留草稿</text>
+<text x="480" y="312" font-size="18" font-weight="400" fill="#934b08" text-anchor="middle">不自动新开一轮</text>
+<rect x="650" y="97" width="288" height="90" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="794" y="138" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">T2 已开始</text>
+<text x="794" y="165" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">有活跃轮次，但编号变了</text>
+<text x="794" y="222" font-size="26" font-weight="600" fill="#425f76" text-anchor="middle">↓</text>
+<rect x="650" y="243" width="288" height="92" rx="12" fill="#fff0dc" stroke="#dfb670"/>
+<text x="794" y="285" font-size="22" font-weight="650" fill="#934b08" text-anchor="middle">要求重新确认</text>
+<text x="794" y="312" font-size="18" font-weight="400" fill="#934b08" text-anchor="middle">不把 T1 的指令交给 T2</text>
+</svg>

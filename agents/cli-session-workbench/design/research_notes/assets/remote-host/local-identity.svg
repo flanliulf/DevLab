@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="366" viewBox="0 0 960 366" role="img" aria-labelledby="title desc">
+<title id="title">桥接到本机后，保留调用设备身份</title>
+<desc id="desc">从 SSH 桥转入本机连接时仍保留 B 身份。按运行环境选择原机后台，WSL 停止时不改投宿主机。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="366" rx="18" fill="#f3f6f9" stroke="none"/>
+<text x="22" y="37" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">请求从哪里来</text>
+<text x="294" y="37" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">A 核实调用来源</text>
+<text x="617" y="37" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">A 上的运行环境</text>
+<rect x="22" y="63" width="220" height="86" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="132" y="102" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">A 的桌面应用</text>
+<text x="132" y="129" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">本机调用</text>
+<rect x="22" y="196" width="220" height="86" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="132" y="235" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">B 的 SSH 桥</text>
+<text x="132" y="262" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">已配对的远程设备</text>
+<path d="M249 106H285m-8-7L285 106l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M249 239H285m-8-7L285 239l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="292" y="57" width="264" height="232" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="424" y="103" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">保留原调用身份</text>
+<path d="M319 126H529" stroke="#51728b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="424" y="161" font-size="19" font-weight="400" fill="#fff" text-anchor="middle">核对本机进程和用户</text>
+<text x="424" y="202" font-size="19" font-weight="400" fill="#fff" text-anchor="middle">再核对设备与权限</text>
+<text x="424" y="247" font-size="19" font-weight="400" fill="#c5ece6" text-anchor="middle">只路由到指定环境</text>
+<path d="M563 90H607m-8-7L607 90l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="615" y="52" width="322" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="776" y="86" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">macOS / Linux</text>
+<text x="776" y="113" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">Unix socket</text>
+<path d="M563 173H607m-8-7L607 173l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="615" y="135" width="322" height="76" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="776" y="169" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">Windows 原生</text>
+<text x="776" y="196" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">受限命名管道</text>
+<path d="M563 256H607m-8-7L607 256l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="615" y="218" width="322" height="76" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="776" y="252" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">WSL 发行版</text>
+<text x="776" y="279" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">独立用户与后台</text>
+<rect x="22" y="308" width="915" height="42" rx="10" fill="#fff0dc" stroke="none"/>
+<text x="480" y="336" font-size="19" font-weight="600" fill="#934b08" text-anchor="middle">WSL 已停止时，保持离线。不能唤醒发行版或改投 Windows。</text>
+</svg>

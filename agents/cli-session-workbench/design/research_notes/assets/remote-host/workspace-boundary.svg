@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="395" viewBox="0 0 960 395" role="img" aria-labelledby="title desc">
+<title id="title">授权工作区与受保护文件</title>
+<desc id="desc">文件入口在 A 校验真实目标。允许范围内的正常文件可读，越界链接和后台凭据拒绝。Shell 另受操作系统账号权限约束。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="395" rx="18" fill="#f3f6f9" stroke="none"/>
+<text x="25" y="34" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">B 请求读取</text>
+<text x="305" y="34" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">A 核验实际对象</text>
+<text x="647" y="34" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">允许返回什么</text>
+<rect x="22" y="54" width="218" height="60" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="131" y="92" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">项目内的源文件</text>
+<path d="M246 84H291m-8-7L291 84l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="299" y="54" width="283" height="60" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="440" y="92" font-size="19" font-weight="500" fill="#425f76" text-anchor="middle">真实路径位于授权根内</text>
+<path d="M591 84H632m-8-7L632 84l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="641" y="54" width="294" height="60" rx="12" fill="#dff4f0" stroke="none"/>
+<text x="788" y="92" font-size="22" font-weight="650" fill="#076762" text-anchor="middle">按权限返回内容</text>
+<rect x="22" y="130" width="218" height="60" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="131" y="168" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">工作树里的链接</text>
+<path d="M246 160H291m-8-7L291 160l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="299" y="130" width="283" height="60" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="440" y="168" font-size="19" font-weight="500" fill="#425f76" text-anchor="middle">真实目标在项目外</text>
+<path d="M591 160H632m-8-7L632 160l-8 7" stroke="#934b08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="641" y="130" width="294" height="60" rx="12" fill="#fff0dc" stroke="none"/>
+<text x="788" y="168" font-size="22" font-weight="650" fill="#934b08" text-anchor="middle">拒绝读取</text>
+<rect x="22" y="206" width="218" height="60" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="131" y="244" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">密钥或其临时副本</text>
+<path d="M246 236H291m-8-7L291 236l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="299" y="206" width="283" height="60" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="440" y="244" font-size="19" font-weight="500" fill="#425f76" text-anchor="middle">命中受保护的后台文件</text>
+<path d="M591 236H632m-8-7L632 236l-8 7" stroke="#934b08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="641" y="206" width="294" height="60" rx="12" fill="#fff0dc" stroke="none"/>
+<text x="788" y="244" font-size="22" font-weight="650" fill="#934b08" text-anchor="middle">拒绝读取</text>
+<rect x="22" y="288" width="913" height="88" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="478" y="324" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">如果 B 还有完整 Shell 权限</text>
+<text x="478" y="354" font-size="18" font-weight="400" fill="#d5e4f0" text-anchor="middle">Shell 可直接使用原机账号的权限。工作台的文件规则只约束经过它的请求。</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="511" viewBox="0 0 960 511" role="img" aria-labelledby="title desc">
+<title id="title">加密 WebSocket 首次配对与重连的两条时序</title>
+<desc id="desc">两种流程均校验主机并完成 Noise 握手。首次需邀请、设备持钥证明和原机确认，重连检查已有授权和本次持钥证明。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="511" rx="18" fill="#f3f6f9" stroke="none"/>
+<rect x="20" y="17" width="451" height="432" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<rect x="21" y="18" width="449" height="54" rx="9" fill="#182f48" stroke="#182f48"/>
+<text x="245" y="53" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">首次配对</text>
+<text x="69" y="108" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">B</text>
+<text x="422" y="108" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">A</text>
+<path d="M69 122v296M422 122v296" stroke="#bfd1df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="245" y="145" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">核对邀请中的指纹后发起握手</text>
+<path d="M69 159H422m-8-7L422 159l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="245" y="206" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">Noise 握手响应，核验 A</text>
+<path d="M422 220H69m8-7L69 220l8 7" stroke="#425f76" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="245" y="267" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">邀请、设备公钥和本次持钥证明</text>
+<path d="M69 281H422m-8-7L422 281l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="47" y="304" width="397" height="45" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="245" y="333" font-size="18" font-weight="600" fill="#076762" text-anchor="middle">A 确认权限，登记设备并消费邀请</text>
+<text x="245" y="389" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">返回当前权限和授权版本</text>
+<path d="M422 403H69m8-7L69 403l8 7" stroke="#425f76" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="488" y="17" width="451" height="432" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<rect x="489" y="18" width="449" height="54" rx="9" fill="#182f48" stroke="#182f48"/>
+<text x="713" y="53" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">已配对设备重连</text>
+<text x="537" y="108" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">B</text>
+<text x="890" y="108" font-size="22" font-weight="650" fill="#182f48" text-anchor="middle">A</text>
+<path d="M537 122v296M890 122v296" stroke="#bfd1df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="713" y="145" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">用已固定的主机公钥发起握手</text>
+<path d="M537 159H890m-8-7L890 159l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="713" y="206" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">Noise 握手响应，核验 A</text>
+<path d="M890 220H537m8-7L537 220l8 7" stroke="#425f76" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="713" y="267" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">设备编号和本次持钥证明</text>
+<path d="M537 281H890m-8-7L890 281l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="515" y="304" width="397" height="45" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="713" y="333" font-size="18" font-weight="600" fill="#076762" text-anchor="middle">复查授权、项目范围和撤销记录</text>
+<text x="713" y="389" font-size="18" font-weight="400" fill="#425f76" text-anchor="middle">返回当前权限和授权版本</text>
+<path d="M890 403H537m8-7L537 403l8 7" stroke="#425f76" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="480" y="487" font-size="20" font-weight="600" fill="#934b08" text-anchor="middle">主机身份不符时停止。加密通道建立后，设备授权仍须单独核验。</text>
+</svg>

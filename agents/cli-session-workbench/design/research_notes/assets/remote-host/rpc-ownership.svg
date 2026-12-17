@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="391" viewBox="0 0 960 391" role="img" aria-labelledby="title desc">
+<title id="title">工作台的操作分别交给谁</title>
+<desc id="desc">本机草稿留在 B，会话指令由 A 执行，订阅跟随资源归属，归档由独立历史服务处理，C 只有获准的读取权限。</desc>
+<style>text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960" height="391" rx="18" fill="#f3f6f9" stroke="none"/>
+<text x="22" y="36" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">用户动作</text>
+<text x="350" y="36" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">归属类别</text>
+<text x="605" y="36" font-size="18" font-weight="600" fill="#425f76" text-anchor="start">真正处理请求的位置</text>
+<rect x="22" y="53" width="254" height="54" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="149" y="87" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">B 保存未发送草稿</text>
+<path d="M284 80H339m-8-7L339 80l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="348" y="53" width="182" height="54" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="439" y="87" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">client</text>
+<path d="M539 80H592m-8-7L592 80l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="601" y="53" width="336" height="54" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="769" y="87" font-size="19" font-weight="600" fill="#076762" text-anchor="middle">B 本机，不发送到 A</text>
+<rect x="22" y="121" width="254" height="54" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="149" y="155" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">B 发送 Agent 指令</text>
+<path d="M284 148H339m-8-7L339 148l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="348" y="121" width="182" height="54" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="439" y="155" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">host</text>
+<path d="M539 148H592m-8-7L592 148l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="601" y="121" width="336" height="54" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="769" y="155" font-size="19" font-weight="600" fill="#076762" text-anchor="middle">A 核验后投递</text>
+<rect x="22" y="189" width="254" height="54" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="149" y="223" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">B 或 C 查看实时进度</text>
+<path d="M284 216H339m-8-7L339 216l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="348" y="189" width="182" height="54" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="439" y="223" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">stream</text>
+<path d="M539 216H592m-8-7L592 216l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="601" y="189" width="336" height="54" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="769" y="223" font-size="19" font-weight="600" fill="#076762" text-anchor="middle">A 按授权推送事件</text>
+<rect x="22" y="257" width="254" height="54" rx="12" fill="#fff" stroke="#c2d3e0"/>
+<text x="149" y="291" font-size="19" font-weight="600" fill="#182f48" text-anchor="middle">B 或 C 读取独立归档</text>
+<path d="M284 284H339m-8-7L339 284l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="348" y="257" width="182" height="54" rx="12" fill="#182f48" stroke="#182f48"/>
+<text x="439" y="291" font-size="22" font-weight="650" fill="#fff" text-anchor="middle">archive</text>
+<path d="M539 284H592m-8-7L592 284l-8 7" stroke="#076762" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="601" y="257" width="336" height="54" rx="12" fill="#dff4f0" stroke="#89c9bb"/>
+<text x="769" y="291" font-size="19" font-weight="600" fill="#076762" text-anchor="middle">历史库按独立读权返回密文</text>
+<rect x="22" y="334" width="915" height="42" rx="12" fill="#fff0dc" stroke="none"/>
+<text x="480" y="362" font-size="19" font-weight="600" fill="#934b08" text-anchor="middle">C 请求审批或停止时，由 A 拒绝。未登记的方法也不执行。</text>
+</svg>

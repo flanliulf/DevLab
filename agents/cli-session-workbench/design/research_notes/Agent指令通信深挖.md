@@ -1,8 +1,16 @@
 # Agent 指令通信深挖（Agent Command Delivery）
 
-2026-12-17 · 基线 [回栈方案](../远程主机互联与Agent指令通信方案.md) `db5b91c` 第 4.3、5、6、7 节 · [配套专题 · 远程主机互联](远程主机互联深挖.md) · [技术选型与架构](../技术选型与架构.md)
+2026-12-17 · 基线 [回栈方案](../远程主机互联与Agent指令通信方案.md) `db5b91c` 第 4.3、5、6、7 节 · [配套专题 · 远程主机互联](远程主机互联深挖.md) · [技术选型与架构](../技术选型与架构.md#七官方-cli-与安全续聊native-control)
 
 **人在 Mac 上点了一次“继续”，办公室 PC 可能已经开始改代码，Mac 却在收到回执前断了网。** 回来后最有用的操作是查清那一次有没有送达。建议由执行机 A 持有官方 CLI 和请求记录。操作端 B 通过已有连接发起操作、查回执和订阅事件。B 换网、关闭窗口、重新登录，都不应触发第二次发送。
+
+![B 提交一次指令，A 核验、记录并调用官方 CLI。结果经 A 返回，C 只读。](assets/agent-delivery/command-path.svg)
+
+**图 1　一次“继续”经过哪几台设备。** B 是随身电脑，A 是办公室/家里的电脑，C 是手机或平板。回栈把请求记录和执行进程留在 A。B 重新上线时，先向 A 查询原请求。
+
+**看接入选型**　[三种方案](#三种方案怎样取舍architecture-options) · [参考产品](#参考产品实际调用了什么reference-implementations) · [加载会话](#加载会话会启动什么adapter-call-paths) · [追加指令](#追加给-t1为什么可能变成新一轮steering-race) · [统一接口](#执行机怎样统一接口shared-operations)
+
+**看指令怎么执行**　[两条消息与一轮执行](#21-先分清四种编号identifiers) · [恢复旧队列](#311-冷恢复可能执行旧消息cold-resume) · [断网后查回执](#四断网后究竟谁知道结果reconciliation) · [两端同时审批](#五两台电脑同时审批怎么办approval-race) · [补读缺失消息](#六断线回放如何避免漏消息replay-and-recovery)
 
 **优先验证 R04 的“恢复时零执行”。** Codex 在某些队列状态下，仅恢复线程就会执行旧消息。第 3.1.1 节对照两组上游测试。若实际版本不能在恢复前排除自动执行，建议保留只读查询，暂不开放该组合的一键恢复。
 
@@ -12,7 +20,7 @@
 
 - **本仓原型。** [走查第五节](../原型走查.md)中“回执丢失”最终查到接收一次。[原型代码](../prototype/workbench.js)第 1387–1422 行将待核正文放进 `x.pending`。点击核对后，普通分支把它追加到模拟时间线，并显示“已由原机接收 1 次”。这验证了界面流程。真实的“原机根本没收到”“已经执行但未落账”“仍无法判断”要分别构造。
 - **直接核对的源码。** 本机查看 Orca、T3 Code、Paseo、Multica、Herdr Core、Pitwall Collector、Magpie。通过网络读取 OpenAI Codex、Pane、Happy 的固定提交。新旧版本分别引用，不能把开发分支当作本机已安装的 CLI。
-- **证据边界。** Mira 和 Rex 采用产品文档。Pitwall 的源码结论只覆盖公开采集器。下文两组离线实验调用了上游函数，其他上游测试仅核查代码和断言。未读取个人会话或执行真实指令。
+- **证据边界。** Mira 和 Rex 采用产品文档。Pitwall 的源码结论只覆盖公开采集器。下文四组离线实验调用了上游函数，其他上游测试仅核查代码和断言。未读取个人会话或执行真实指令。
 
 ## 一、先确定哪些能力可以借用（Reuse Decisions）
 
@@ -25,6 +33,129 @@
 | 掉线后补历史、回到当前进度 | [Paseo 的分会话游标](https://github.com/getpaseo/paseo/blob/1941eca9ddc4899db6a34424cfcfbb9339a7daa5/packages/server/src/server/agent/timeline/internal/sqlite-backend.ts#L609-L636)和 [T3 Code 的回放判断](https://github.com/pingdotgg/t3code/blob/984fa4499d8880912de717b86d865aa148d3e523/apps/server/src/orchestration-v2/ThreadStream.ts#L130-L149) | 历史、当前运行状态和未决审批分别核对。不能用屏幕文本代替真实回执 |
 
 这些项目解决的问题不同。Paseo 的消息队列希望降低丢消息的概率。回栈的 [R05](../产品需求.md) 更重视避免重复执行。因此，适合复用它查历史的步骤，但需要更严格地处理查不到结果的情况。
+
+## Agent 接入协议与技术选型（Agent Integration and Protocol Selection）
+
+**回栈的设计选择是混合接入。** 操作电脑 B 只发工作台指令。执行机 A 通过官方 `codex app-server` 接入 Codex，Claude Code 优先验证官方 Claude Agent SDK，两者保留原生终端。后续增加其他 Agent 时，先评估 ACP。首版仍只验收 Codex 和 Claude Code。对应[架构第七节的选型决策](../技术选型与架构.md#接入方案与取舍agent-integration)。
+
+最能区分方案的是两次点击。点“查看历史”时，不能让排队的旧消息开始执行。点“追加到当前轮”时，如果那一轮刚结束，不能擅自把内容送给下一轮。下文沿这两个动作比较三种方案。
+
+### 先分清工作台接的是哪一层（Integration Layers）
+
+| 名称 | 所在位置与用途 | 例子 |
+|---|---|---|
+| 工作台操作 | B 表达用户意图，A 鉴权、查旧回执、核实目标并选择入口 | `turn.submit` 是回栈接口。B 不直接操作 A 的 CLI |
+| ACP（Agent Client Protocol） | 工作台作为客户端，通过同一协议与不同 Agent 或适配器通信。两端初始化时声明能力 | [ACP v1](https://agentclientprotocol.com/protocol/v1/session-setup) 要求客户端先确认 `loadSession` 才能调用 `session/load` |
+| SDK（软件开发工具包） | 程序调用的库。Claude Agent SDK 管理与 Claude Code 的交互，接收流式事件和权限回调 | [`query()` 与执行文件选项](https://code.claude.com/docs/en/agent-sdk/typescript)、[`canUseTool`](https://code.claude.com/docs/en/agent-sdk/user-input) |
+| app-server | Codex CLI 提供的结构化服务。回栈在 A 本机通过标准输入输出交换 JSON-RPC 消息 | [`thread/read`、`thread/resume`、`turn/start`](https://learn.chatgpt.com/docs/app-server) 分别用于读取、恢复和开始一轮 |
+| CLI、TUI 与 PTY | CLI 是命令行程序，TUI 是它的终端交互界面，PTY 是传递键盘和屏幕数据的伪终端 | 人可以在原终端继续操作。收到屏幕文字不能证明 CLI 正在等待一条可远程批准的请求 |
+
+[远程主机专题](远程主机互联深挖.md)里的 SSH 和加密 WebSocket 解决 B 怎样连到 A。本节解决 A 怎样调用 Agent。两台设备换了网络，A 上的适配器、进程和请求记录仍应归属同一个执行环境。
+
+### 三种方案怎样取舍（Architecture Options）
+
+![三条接入路线对比。全部走 ACP、全部原生和混合接入分别把协议转换交给不同的维护者。](assets/agent-delivery/integration-options.svg)
+
+**选型图 1　谁负责协议转换。** 以本次核对的两个适配器为例，选择 ACP 仍会用到 Claude Agent SDK 或 Codex App Server。区别在于哪些行为交给上游适配器，哪些由回栈直接核对。
+
+| 比较项 | 全部通过 ACP | 全部原生接入 | 混合接入（回栈） |
+|---|---|---|---|
+| 消息、流式输出与工具 | 复用 `session/update` 等事件。逐家确认原生编号和工具结果能否取回 | 逐家处理事件顺序、工具输入输出和引用关系 | 主力适配器保留原生引用，共用时间线。其他 Agent 只展示有证据的字段 |
+| 历史、恢复与接管 | 要分清加载会话、重放历史和查询快照。已有进程是否可写另查 | 能直接选择读取或恢复入口，仍需排除外部写者 | 归档统一只读。A 另验原进程、原生编号和待发队列 |
+| 审批、追加与停止 | [v1 有权限请求和取消](https://agentclientprotocol.com/protocol/v1/prompt-turn)。追加行为还取决于版本、扩展和空闲处理 | 可以直接检查目标轮次、审批范围及中断回执，需分别维护竞态处理 | 主力 Agent 按原生语义验收。扩展入口无法锁定目标时保留草稿 |
+| 账号、订阅与额度 | 两款所查适配器都能报额度，但可读时间、来源和缺失值不同 | 可核对原机进程、登录配置和官方读数，字段仍可能缺失 | 共用身份与额度视图。只有主体、组织和窗口均可核实时才合并 |
+| 开发与升级成本 | 初期可复用客户端。长期仍要跟踪适配器、扩展和底层 CLI 的组合 | 每增加一家都要维护启动、恢复、审批和回归测试。可直接验证厂商的新接口 | 首版承担两套原生接入的成本。引入其他 Agent 时才增加 ACP 客户端和兼容性测试 |
+
+**只接两家时，混合方案与全部原生方案的首版工作量接近。** 混合方案的收益出现在第三家以后。以通用聊天为主、已验证的适配器能覆盖全部关键操作时，可优先统一 ACP。若每家都需要专有控制能力，又没有合适的适配器，则逐家原生接入更直接。表中的成本是维护范围判断，未做工时或性能基准测试。
+
+### 参考产品实际调用了什么（Reference Implementations）
+
+以下按固定提交中的具体入口比较。产品同时提供终端与聊天时，两条路径分开判断。
+
+| 参考产品 | 源码证据 | 回栈采用或避开的做法 |
+|---|---|---|
+| Orca | [按类型创建驱动](https://github.com/stablyai/orca/blob/318713812fee240faf2f8b399191bd77d3c73834/src/main/runtime/agent-session/installation/structured-agent-runtime-registrations.ts#L286-L299)。[Claude 连接](https://github.com/stablyai/orca/blob/318713812fee240faf2f8b399191bd77d3c73834/src/main/claude/claude-stream-json-connection.ts#L101-L135)加载 SDK，传入消息队列、实际可执行文件和回调。[Codex 启动参数](https://github.com/stablyai/orca/blob/318713812fee240faf2f8b399191bd77d3c73834/src/main/codex/structured/launch/codex-structured-launch-resolution.ts#L262-L278)含 `app-server` | 统一操作，分开驱动。文件名含 `stream-json` 仍可能是 SDK 在管理连接，须追到调用点 |
+| Paseo | [注册表](https://github.com/getpaseo/paseo/blob/1941eca9ddc4899db6a34424cfcfbb9339a7daa5/packages/server/src/server/agent/provider-registry.ts#L179-L202)分别创建 Claude、Codex App Server 与 ACP 客户端。[Claude 选项](https://github.com/getpaseo/paseo/blob/1941eca9ddc4899db6a34424cfcfbb9339a7daa5/packages/server/src/server/agent/providers/claude/agent.ts#L4639-L4655)指定权限回调和 CLI 路径 | 在 A 固定运行环境。区分“允许切换某种模式”与“这次实际使用的权限模式” |
+| T3 Code | [Claude 调用 SDK](https://github.com/pingdotgg/t3code/blob/984fa4499d8880912de717b86d865aa148d3e523/apps/server/src/orchestration-v2/Adapters/ClaudeAdapter.ts#L1938-L1953)，[Codex 调用 `turn/start`](https://github.com/pingdotgg/t3code/blob/984fa4499d8880912de717b86d865aa148d3e523/apps/server/src/orchestration-v2/Adapters/CodexAdapter.ts#L9151-L9167)，[Antigravity 使用 ACP 适配器](https://github.com/pingdotgg/t3code/blob/984fa4499d8880912de717b86d865aa148d3e523/apps/server/src/orchestration-v2/Adapters/AntigravityAdapter.ts#L504-L512) | 按提供方选择入口。核对每次实际透传的消息编号，不把所有分支都视作有回显 |
+| Pane | [Chat 标签启动器](https://github.com/greenfield-inc/Pane/blob/aab1ceb98a16cf4efd8c4632e0a4a528f33e37e2/main/src/services/chatTabs/launch.ts#L99-L112)区分原生支持 ACP 的 CLI、随附适配器和注册表入口。[启动前检查](https://github.com/greenfield-inc/Pane/blob/aab1ceb98a16cf4efd8c4632e0a4a528f33e37e2/main/src/services/chatTabs/launch.ts#L128-L150)仍解析本机程序、目录与环境 | 通用聊天可借鉴这个入口。采用 ACP 后仍需验证实际使用的 CLI、配置和登录来源 |
+| Herdr Core | [终端帧分派](https://github.com/herdrdev/herdr-core/blob/0a7e36a674b8c9eca175cfac48331ae3c1078768/crates/herdr-core/src/server.rs#L532-L542)分别处理用户输入、终端自动应答、流量控制和尺寸变更 | 借鉴终端接回和输入隔离。终端帧不充当结构化审批或模型执行回执 |
+
+### 加载会话会启动什么（Adapter Call Paths）
+
+2026-12-17 读取 [`claude-agent-acp` 0.118.1](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/package.json#L1-L8) 与 [`codex-acp` 2.16.1](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/package.json#L1-L8) 的固定提交。下面的调用链以 ACP v1 为主。[v2 预览](https://agentclientprotocol.com/protocol/v2/overview)把历史重放放进 [`session/resume` 的 `replayFrom`](https://agentclientprotocol.com/protocol/v2/session-setup)。请求含游标时要识别 `replay_complete`，不能把它当成执行结束。不同协议版本分别记录验收结果。
+
+![查归档或通过已验证的只读扩展预览原机记录。两种 ACP 适配器加载会话时，可能创建 Claude 查询或恢复 Codex 线程。](assets/agent-delivery/acp-load.svg)
+
+**选型图 2　查历史有两条只读路径。** B 翻查已归档的工具输出时，直接读取已确认的快照。若记录仍在 A 上且工作台已接入支持只读扩展的适配器，可以单独验证第二条路径。图中下半部分的加载操作只在用户明确要继续时评估。
+
+两款适配器都提供 `_session/read` 扩展。先核对 `_meta.sessionRead.supported`。[Claude 适配器](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/docs/session-read.md#L1-L13)从磁盘读取历史和已记录的子任务，[Codex 适配器](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/docs/session-read.md#L1-L24)不调用 `thread/resume`，不取得线程写锁。只在读取成功后保存游标，失败时保留上一次有效位置。扩展不可用或读取失败，不能自动改用 `session/load`。这两条只读路径都不授予写入权。
+
+| 操作 | `claude-agent-acp` | `codex-acp` |
+|---|---|---|
+| 加载旧会话 | [同一会话的生命周期操作串行执行](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/v1/acp-agent.ts#L2437-L2485)。已有会话可复用，首次加载可能边创建边回放。[写入方检查](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/v1/acp-agent.ts#L2507-L2546)取决于客户端是否声明 `sessionWriterGuard` | [`loadSession` 先恢复再取历史](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/src/CodexAcpClient.ts#L882-L906)。[冷恢复](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/src/CodexAcpClient.ts#L791-L817)即使设置 `excludeTurns: true`，仍可进入 `thread/resume`。该参数控制返回内容，不能证明没有执行副作用 |
+| 启动与身份 | [配置原生恢复编号](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/v1/acp-agent.ts#L11384-L11399)，再调用 [SDK `query`](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/v1/acp-agent.ts#L11423-L11435)。同一适配器内的串行队列不能替外部终端证明独占 | [适配器启动 app-server](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/README.md#L1-L8)，[恢复异常分支](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/src/CodexAcpClient.ts#L726-L781)区分已有写者、模型提供方不匹配和缺少落盘记录。最后一种才尝试按原编号读取，不能据此另开会话 |
+| 审批转换 | [`canUseTool` 注册处](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/v1/acp-agent.ts#L11238-L11251)和[客户端权限调用](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/v1/acp-agent.ts#L9667-L9689)保留取消信号。子任务可以在自己的会话提问，同时阻塞主会话 | [命令审批](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/src/permissions/CodexApprovalHandler.ts#L45-L75)从原生选项生成可选决定。缺少完整选项、没有匹配决定或请求失败时返回取消。不能把取消显示为用户主动拒绝 |
+
+**验收反例。** 在同一工作树另开原生终端，再从 B 尝试加载。即使客户端声明可加载会话，A 也要证明当前可写实例唯一。用空队列、待发队列和中断后队列分别对照[第 3.1.1 节](#311-冷恢复可能执行旧消息cold-resume)，看有没有新增用户消息或意外执行。
+
+### 追加给 T1，为什么可能变成新一轮（Steering Race）
+
+沿用后文的例子。B 在 T1 运行中发出“先别改测试”。发出时有活跃轮次，A 收到时可能已经没有，甚至 T2 已开始。此时仅检查“有一轮在跑”不够。
+
+![A 对比 B 指定的 T1 与实际轮次。T1 仍活动时才尝试追加，空闲或已经换成 T2 时不投递。](assets/agent-delivery/steering-race.svg)
+
+**选型图 3　回栈的追加规则。** 用户只授权修改 T1。若目标已变，保留原文交给用户重新决定。不能把“追加”自动转换成“新建”。
+
+- **Codex 直连。** [官方 `turn/steer`](https://learn.chatgpt.com/docs/app-server)要求 `expectedTurnId`。A 先比对 B 所见的 T1，调用时仍传 T1。若调用失败，不以 `turn/start` 补偿。
+- **Codex 经 ACP。** 该版[追加扩展](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/docs/steering.md#L23-L67)会[寻找当前可接收输入的轮次](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/src/CodexAcpServer.ts#L4000-L4040)，再[把选中的编号传到 Codex](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/src/CodexAcpClient.ts#L1883-L1890)。[测试断言](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/src/__tests__/CodexACPAgent/steer-events.test.ts#L118-L167)同时覆盖空闲时不消费消息，以及原轮次结束后默认启动新轮。普通 v2 `session/prompt` 另有[自己的处理规则](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/docs/steering.md#L9-L21)。
+- **Claude 经 ACP。** [v1 追加逻辑](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/v1/acp-agent.ts#L3653-L3713)在空闲时也可能调用 `prompt` 开始新轮。仍在运行时会为追加内容分配消息编号，并根据是否有待答请求决定输入优先级。
+
+这两个版本的 `_session/steering` 扩展都可显式请求 `_meta.steering.idleBehavior = "promptRequired"`，在没有可用轮次时把选择权留给客户端。可对照 [Claude 的空闲追加测试](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/tests/v1/acp-agent.test.ts#L28151-L28178)和 [Codex 对追加参数的解析](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/src/CodexAcpServer.ts#L4242-L4260)。**这只能解决空闲时误开新轮的问题。** 若 T2 已经开始，仍需证明适配器能把这次操作限定在 T1。做不到时隐藏“追加到当前轮”，保留草稿。该扩展不能当作所有 ACP 实现的默认能力。
+
+**离线复核一。** 用 Node.js 24.14.1 在内存中去除 TypeScript 类型，直接调用 [`steeringPriority`](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/steering-priority.ts#L1-L18)。无待答请求时，普通追加得到 `next`，要求中断时得到 `now`。存在待答请求时，两种输入都得到 `later`。因此，B 在审批期间输入补充说明后不能立即显示“已影响当前工具”。该实验只验证优先级选择，没有启动 Claude Code。
+
+### 执行机怎样统一接口（Shared Operations）
+
+![B 提交工作台操作。A 统一检查权限、目标、去重和轮次，再按会话选择 SDK、app-server 或 ACP。手工终端另走 PTY。](assets/agent-delivery/adapter-routing.svg)
+
+**选型图 4　所有写操作先过 A。** A 按当前实例和能力选择一个入口。B 看到的按钮只是提示，A 仍须检查授权。C 只有读取权。下面沿用[架构中的会话接口草案](../技术选型与架构.md#归档与会话接口archive-and-session-contracts)，不把内部接口当成厂商 API。
+
+| 用户动作 | 工作台接口与证据 | 不满足条件时 |
+|---|---|---|
+| 翻历史 | `archive.read` 读已授权快照，显示已确认范围。在线时用 `runtime.observe` 另查实例状态、能力和事件 | A 离线不影响已有归档。缺页或验真失败就标出缺口 |
+| 继续旧会话 | `session.prepare` 核对环境。原进程仍在用 `session.attach`，已退出才评估 `session.resume`。`session.create` 只用于明确新建 | 目录、真实身份、权限、写入权或原生编号存疑就只读。herdr 可能自行恢复，先复查实例 |
+| 发送与查询 | `turn.submit` 绑定请求号、目标、轮次和内容。`turn.status` 查询原机记录，配套方案另给出批量 `turn.reconcile` | 不确定时只查证，不切换适配器再发一次。已受理、已投递和执行完成分别显示 |
+| 回答与停止 | `approval.decide` 只处理真实审批，`turn.interrupt` 指定当前轮次，等待原生终态 | 决定是否送达不明时记 `decision_unknown`，只查原结果。过期、已撤销或原生端已答时禁用旧按钮 |
+
+**与 Rust 后台怎样衔接。** A 的 Rust 后台可以直接管理 Codex 的标准输入输出。Claude 先评估由同一用户运行的本地 TypeScript 辅助进程持有 SDK 和输入队列，Rust 继续负责授权、请求账本与进程归属。此处是候选实现，需验证打包、启动失败和进程退出时的待决请求。不能让界面窗口或远程客户端的寿命决定 SDK 会话寿命。
+
+**Claude 的备用路径。** 若 SDK 与原机环境不兼容，可在隔离项目对照 [CLI 参数](https://code.claude.com/docs/en/cli-reference)验证 `claude --resume <ID>` 和 `-p` 模式的 `--input-format stream-json`、`--output-format stream-json`、`--verbose`。`--replay-user-messages` 提供输入回显，仍需分别验证消息关联、审批与中断。仅在用户重新选择入口并核实原请求后才允许下一次发送。
+
+- [程序化运行说明](https://code.claude.com/docs/en/headless)指出，`claude -p` 在特定配置下可直接加载项目 Hook 和 MCP 服务。先用无敏感内容的受控目录核对信任边界。不能为兼容而跳过审批、放宽允许列表或静默接受项目信任。
+- [`PermissionRequest`](https://code.claude.com/docs/en/hooks#permissionrequest) 可能与 [`canUseTool`](https://code.claude.com/docs/en/agent-sdk/user-input) 同时等待决定，先决者生效。该 Hook 的输入缺少 `tool_use_id`。无法唯一匹配等待中的调用时只通知，不按工具名和相同参数猜测。控制通道不能可靠交还时，沿用原生拒绝行为。保留原生 TUI 的人工入口，未验证的工作台输入保持只读。
+
+### 额度与实际执行账号怎样核对（Identity and Quota）
+
+**两款 ACP 适配器都支持额度查询。** 关键差异在于数据从哪里来、何时可用、能否与本次执行身份对应。一次查询有值不能证明某个旧会话仍使用同一账号。
+
+| 入口 | 已核对的行为 | 回栈如何处理缺失和变化 |
+|---|---|---|
+| Codex 直连 | [账号接口](https://learn.chatgpt.com/docs/app-server)提供 `account/read`、`account/updated`、`account/rateLimits/read`。`rateLimitsByLimitId` 可包含多个额度桶 | 收到身份变化后重查同一实例。保留各桶与窗口，不把相同套餐合并。没有变化事件也不能证明身份未变 |
+| Codex 经 ACP | [`quota/status`](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/docs/account-quota.md#L1-L27)在初始化后即可查询。查询返回完整快照，滚动更新可只涉及单桶。`primary` 也可能是周窗 | 按窗口长度识别 5 小时和 7 天。区分完整替换和局部更新，空集合不能解释为额度充足 |
+| Claude 直连 | [`claude auth status`](https://code.claude.com/docs/en/cli-reference)的 `configDirectory`、`loginExpiresAt` 有版本前提，后者可为空。[状态栏](https://code.claude.com/docs/en/statusline)的 `rate_limits` 依登录方式和首次响应而定 | 不覆盖用户已有状态栏脚本，不为填补读数额外调用模型。`five_hour` 和 `seven_day` 单独判断是否存在或过期 |
+| Claude 经 ACP | [额度实现](https://github.com/agentclientprotocol/claude-agent-acp/blob/37be4f3713172c663ab048485f34e683e117bdc7/src/quota-status.ts#L1-L25)结合 `rate_limit_event` 与活跃 SDK 会话中的实验性用量查询。首个会话之前可能没有可用数据，查询失败可能保留旧值 | 标明最后成功采样时间和来源。即使已收到响应，也要检查读数是否仍然有效 |
+
+**离线复核二。** 同样在 Node.js 24.14.1 中调用 [`RateLimitsMap.ts`](https://github.com/agentclientprotocol/codex-acp/blob/39db6945183e308712631e1f2ecec94f2ce4139c/src/RateLimitsMap.ts#L11-L66)。传入 300、10080、空值和 0 分钟，分别得到 `PT5H`、`P7D`、`null`、`null`。构造两个已用比例为 8% 和 100% 的桶，只更新第一个到 12%，第二个仍为 100%。这是合成数据的映射结果，不代表任何真实订阅。
+
+### 哪些证据会改变选择（Decision Checks）
+
+按[开发与验证计划](../开发与验证计划.md)的 V04–V07、V09，在 macOS、原生 Windows、WSL 上分别记录 CLI、SDK、适配器版本和协商能力。对同一套隔离样本比较直连与 ACP，逐项核对以下结果。
+
+1. **恢复和追加。** 只读访问不启动 CLI，恢复不产生意外执行，T1 结束后追加内容既不进入 T2，也不另开一轮。
+2. **审批和断线。** 两端竞争时最多一项有效决定。中断后旧按钮失效。响应丢失时能按编号查证，无法确认就持续待核。
+3. **身份和成本。** 在两份配置下切换默认账号，运行实例归属保持可核对。再记录每次升级所需的适配改动、回归用例和失败次数。
+
+若某个 ACP 适配器在上述场景中与直连得到相同证据，并且确实降低维护成本，可以将对应 Agent 改走 ACP。若只有部分操作通过，就只开放这些操作。本次新增的是源码核对和两组离线函数实验，未运行适配器全套测试，也未接入真实账号。
 
 ## 二、一次“发送”如何落到正确的进程（Dispatch Path）
 
@@ -39,10 +170,14 @@
 
 例如，A 收到 `r1`“修改登录逻辑”，又收到用户明确追加的 `r2`“先别改测试”。两条输入可能进入同一轮。记录里应能分别回答 `r1` 和 `r2` 是否已被接收。即使这一轮结束，也不能凭轮次结束补认两条都已送达。
 
+![示例中两次调用 41 和 42 分别对应请求 r1 和 r2、消息 m1 和 m2，最后都由 T1 处理。](assets/agent-delivery/message-ids.svg)
+
+**图 2　两次输入可以进入同一轮。** 假设只收到了 `m1` 的回显，即使已经知道 `T1` 结束，也还要单独核对 `r2`。图中编号均为示例。
+
 ### 2.2 从打开历史到送达（Admission and Dispatch）
 
 1. **只读打开。** B 打开归档不启动 CLI。需要继续时，A 区分连接现有实例、恢复已退出会话和新建。恢复不能顺带附加“继续”。外部终端仍占用时保持只读。
-2. **核验目标。** `session.prepare` 核对执行环境、原生会话、工作树、真实目录、分支、CLI 实际路径、账号与组织、权限和独占写者。按[架构第七节](../技术选型与架构.md)补查原方案第 6.1 节示例中未列出的二进制路径、组织与权限配置。只把已核实的同分支正常前进视为基线更新。切分支、历史改写或目录换向需重新核验。
+2. **核验目标。** `session.prepare` 核对执行环境、原生会话、工作树、真实目录、分支、CLI 实际路径、账号与组织、权限和独占写者。按[架构第七节](../技术选型与架构.md#七官方-cli-与安全续聊native-control)补查原方案第 6.1 节示例中未列出的二进制路径、组织与权限配置。只把已核实的同分支正常前进视为基线更新。切分支、历史改写或目录换向需重新核验。
 3. **记录用户意图。** 用户确认后，B 在本地持久记录未决 `requestId` 和目标引用，随后才提交。这样即使 B 立刻崩溃，重启后仍知道要查哪条回执。未确认草稿保留在本地。
 4. **先鉴权，再查旧回执。** A 按当前设备、授权范围和原调用方检查查询权，重算方法、会话、目标、预期轮次、正文及附件引用和内容摘要。相同编号却改了目标或动作，按 `REQUEST_ID_CONFLICT` 拒绝。相同意图已有记录时返回原状态。记录不可读时返回待核。不能因当前轮次已经前进就丢掉上次回执。参见 [Orca 的冲突与未知分支](https://github.com/stablyai/orca/blob/318713812fee240faf2f8b399191bd77d3c73834/src/main/native-chat/agent-session-wire/operations/structured-agent-session-command-admission.ts#L128-L182)。
 5. **只对新动作占用轮次。** A 在同一会话写锁内复验设备授权版本、`bootId`、`leaseEpoch`、`bindingHash`、`expectedTurn` 和额度。把新请求与轮次占用一起提交，随后才答复 `accepted`。并发重复请求由原机数据库的唯一约束裁决。参见 [T3 Code 的跨线程同号竞争测试](https://github.com/pingdotgg/t3code/blob/984fa4499d8880912de717b86d865aa148d3e523/apps/server/src/orchestration-v2/Orchestrator.receipt-race.test.ts#L47-L104)。
@@ -80,6 +215,10 @@
 #### 3.1.1 冷恢复可能执行旧消息（Cold Resume）
 
 **R04 要求恢复时新增提示和旧指令执行次数都为零。仅仅不调用 `turn/start` 还不够。** [Codex #56914](https://github.com/openai/codex/issues/56914)请求公开中断后的自动调度状态。沿该问题查到同一份上游测试文件中的两种行为。
+
+![Codex 两组上游测试对照。恢复未载入线程时旧消息开始执行，中断后恢复时消息仍然排队。](assets/agent-delivery/resume-queue.svg)
+
+**图 3　同样调用 `thread/resume`，为什么结果不同？** 先看左侧的队列状态，再对照右侧的结果。图中归纳的是下表的上游测试断言。回栈遇到无法确认的队列时应保留只读查看。
 
 | 上游测试条件 | 断言说明什么 | 回栈验收 |
 |---|---|---|
@@ -120,6 +259,20 @@
 - [T3 Code #24885](https://github.com/pingdotgg/t3code/issues/24885)报告经代理返回的容量不足被解释成订阅耗尽。该样本有日志描述，未给出确定性复现。把明确的容量不足、已核实的额度用尽、只有 HTTP 429 三种输入分别测试。缺少原因时保持未知，不能把整周额度直接写成零。
 
 ## 四、断网后究竟谁知道结果（Reconciliation）
+
+![B 的受理回执在途中丢失。A 继续处理，B 重连后只查询 req-001，得知原机正在等待审批。](assets/agent-delivery/receipt-lost.svg)
+
+**图 4　回执丢失，原机仍在工作。** 从上往下读。断开的是 B 与 A 之间的连接，A 仍能收到 CLI 的审批请求。若 A 自己也在投递时崩溃，就要按第 4.1 节另行判断。
+
+下面用[回栈交互原型](../prototype/index.html#history)重现这个场景。选择“场景演练 → 回执丢失”，发送预填追问，再点“查询原机回执”。图 5 和图 7 来自同一次离线演练，使用模拟数据，没有调用真实 Agent。
+
+![原型显示回执待核，已锁定重复发送。请求号是 req-001，可查询原机回执。](assets/agent-delivery/receipt-pending.png)
+
+**图 5a　查询前。** B 保留请求号 `req-001`，此时只能查询，不能再次发送。
+
+![原型查回 req-001，显示原机已接收一次，办公室 PC 正在等待测试命令的审批。](assets/agent-delivery/receipt-found.png)
+
+**图 5b　查询后。** 请求号没变，时间线上只增加一条用户追问。原机正在等人批准测试命令，测试尚未执行。点“查看审批”可继续[图 7 的演练](#五两台电脑同时审批怎么办approval-race)。
 
 ### 4.1 先按故障发生的位置判断（Failure Windows）
 
@@ -168,11 +321,23 @@ Paseo 会在[重启后读取历史](https://github.com/getpaseo/paseo/blob/1941e
 
 A 和 B 同时看到“是否允许修改文件”。A 先点击拒绝，B 在网络延迟下点击批准。目标是让一个决定生效，并能说明官方 CLI 是否收到。
 
+![A 的拒绝先通过校验并写入，B 的批准稍后到达时只能看到已处理。C 没有审批权限。](assets/agent-delivery/approval-race.svg)
+
+**图 6　同一条审批只能有一个决定。** 这里假设 A 的拒绝先写入成功。若 B 的批准先通过校验并写入，A 也只能查看已有决定。以原机写入的结果为准，不能比较两端的点击时间。
+
 1. **辨别请求。** 只对真实原生权限请求启用审批。Codex 的命令、文件变更、权限范围和补充问题分别处理。[Claude 的权限流程](https://code.claude.com/docs/en/agent-sdk/permissions)可能在 `canUseTool` 之前就给出决定。[AskUserQuestion](https://code.claude.com/docs/en/agent-sdk/user-input) 也可能走该回调，必须展示为问答。
 2. **登记时保留原始范围。** 原机绑定实例、租约、轮次、原生请求编号、工具、范围摘要、期限。对同一请求展示机器、目录、账号和完整操作。若原生入口只能授予更长时限或更宽范围，禁用远端“仅本次”。
 3. **在 A 决出唯一胜者。** 先核验当前权限、请求版本、范围和有效期，再条件更新 `pending → deciding`，记录 `decisionId` 与决定。同号同决定只查原结果。同号改决定应报冲突。另一端不能再写。只读手机连这一步都不能进入。
 4. **分别记录已裁决和已交付。** [Orca 在告知提供方前保存决定](https://github.com/stablyai/orca/blob/318713812fee240faf2f8b399191bd77d3c73834/src/main/native-chat/agent-session-wire/operations/structured-agent-session-turns-prompt.ts#L191-L257)，若提交后报错则单独记录 `answerUnconfirmed`。若 A 在中间重启，保留原决定并核对，不能重新开放第二次审批。
 5. **处理失效和迟到消息。** [Codex 的 `serverRequest/resolved`](https://learn.chatgpt.com/docs/app-server)也会在请求被清理时出现，只能据此关闭待办，不能直接标为“已批准”或“命令成功”。收到工具结果后另行展示。中断、实例更换、权限撤销后，旧按钮全部失效。
+
+**图 7　另一端先处理了请求，B 会看到什么？** 接着图 5b 的 `req-001`，打开“查看审批”，点击“模拟原 CLI 已处理”。这个样例里，原 CLI 选择了“允许一次”，与图 6 的拒绝示例分开看。
+
+| 处理前 · B 核对目标和命令 | 处理后 · B 查看已有决定 |
+|:---:|:---:|
+| ![原型待审批弹窗，列出办公室 PC、工作树、账号、测试命令及本次授权选项。](assets/agent-delivery/approval-pending.png) | ![原型显示 req-001 已由办公室 PC 的原 CLI 处理，允许一次，只有一条决定。](assets/agent-delivery/approval-resolved.png) |
+
+右图确认的是审批决定。测试是否通过，还要看该轮命令的退出码和输出。
 
 ### 5.1 终端旁路、迟到决定与卸载（Hooks and Cleanup）
 
@@ -192,6 +357,10 @@ A 和 B 同时看到“是否允许修改文件”。A 先点击拒绝，B 在�
 [Paseo 的追赶逻辑](https://github.com/getpaseo/paseo/blob/1941eca9ddc4899db6a34424cfcfbb9339a7daa5/packages/app/src/timeline/timeline-sync-plan.ts#L59-L80)从已应用的位置继续。若前一次补读已经推进游标，排在后面的请求从新位置开始。[T3 Code](https://github.com/pingdotgg/t3code/blob/984fa4499d8880912de717b86d865aa148d3e523/apps/server/src/ws.ts#L1731-L1764)固定本次要补到的序号，读取后再查期间是否发生裁剪。若旧数据已被删，改发快照。
 
 具体到回栈，主会话和每个子 Agent 各自保存 `epoch` 与已连续应用的序号。若 B 已显示到 100，A 开始补读时最新为 110，补读期间又出现 111 和 112，则先补 101–110，再接 111、112。若缺少 106，不能拿 112 当连续进度。代际改变、游标超前或超出可补范围时，先取带边界的快照，旧记录分页读取。重建时间线后另查有效审批，不能让历史审批卡重新生效。
+
+![B 已读到 100，补读 101 至 110 时缺了 106。即便收到 111 和 112，连续进度仍停在 105，直到缺口补齐。](assets/agent-delivery/replay-gap.svg)
+
+**图 8　收到第 112 条，为什么仍从第 106 条补起？** 上排中，绿色部分是已经连续应用的消息，白色部分暂存等待。若此时再次断网，B 仍要从 105 之后补读。下排显示缺口补齐后，连续进度才推进到 112。
 
 ### 6.1 实验二 · 什么时候改发快照（Replay Budget）
 
