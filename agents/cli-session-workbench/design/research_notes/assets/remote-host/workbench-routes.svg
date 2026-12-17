@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="426" viewBox="0 0 960 426" role="img" aria-labelledby="title desc">
+  <title id="title">回栈的在线操作和离线阅读方案</title>
+  <desc id="desc">操作电脑 B 通过已有 SSH 服务或主动开启的加密 WebSocket 连接 A。A 核实身份和权限后，连接同一执行环境。A 关机后 B 仍可向已启用的独立历史库请求已归档的内容，无法继续执行任务。</desc>
+  <style>
+    text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:18px;fill:#415b70}
+    .title {font-size:23px;font-weight:650;fill:#193652}
+    .action {font-size:21px;font-weight:600;fill:#075e5c}
+    .line {fill:none;stroke:#086b68;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .muted {fill:#dceaf4}
+  </style>
+  <rect width="960" height="426" rx="18" fill="#f3f6f9"/>
+  <text x="25" y="41" class="title">A 在线时，B 可选一条已获授权的路线</text>
+  <rect x="25" y="65" width="168" height="191" rx="12" fill="#fff" stroke="#bfcedc"/>
+  <rect x="256" y="65" width="315" height="87" rx="12" fill="#e0f3ef" stroke="#85c3b9"/>
+  <rect x="256" y="169" width="315" height="87" rx="12" fill="#e0f3ef" stroke="#85c3b9"/>
+  <rect x="632" y="65" width="303" height="191" rx="12" fill="#182f48"/>
+  <g class="line">
+    <path d="M200 109H246m-9-7 9 7-9 7M200 213H246m-9-7 9 7-9 7"/>
+    <path d="M578 109H622m-9-7 9 7-9 7M578 213H622m-9-7 9 7-9 7"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="title" x="109" y="152">B · 操作电脑</text>
+    <text x="109" y="184">选择 A 的项目</text>
+    <text class="action" x="414" y="102">SSH 桥</text>
+    <text x="414" y="132">复用 A 已有的 SSH 服务</text>
+    <text class="action" x="414" y="206">加密 WebSocket</text>
+    <text x="414" y="236">A 开启共享，B 用访问链接配对</text>
+    <text x="783" y="107" class="title" style="fill:#fff">A · 执行机</text>
+    <text x="783" y="143" class="muted">核对设备身份和项目权限</text>
+    <path d="M663 164H904" stroke="#486278"/>
+    <text x="783" y="199" class="muted">接回同一工作树和会话</text>
+    <text x="783" y="230" class="muted">换路不重发指令</text>
+  </g>
+  <text x="25" y="302" class="title">A 关机后，B 只能读取已经保存的内容</text>
+  <rect x="25" y="325" width="168" height="79" rx="12" fill="#fff" stroke="#bfcedc"/>
+  <rect x="479" y="325" width="456" height="79" rx="12" fill="#fff1dd" stroke="#e1b879"/>
+  <path class="line" style="stroke:#a55d0b" d="M202 372H468" stroke-dasharray="8 6"/>
+  <path class="line" style="stroke:#a55d0b" d="M458 365l10 7-10 7"/>
+  <g text-anchor="middle">
+    <text class="title" x="109" y="373">B · 操作电脑</text>
+    <text x="337" y="355" style="fill:#8a4906">只读查询，不经过 A</text>
+    <text class="action" x="707" y="357" style="fill:#8a4906">独立加密历史库（可选）</text>
+    <text x="707" y="387">仅限已归档并确认保存的记录</text>
+  </g>
+</svg>

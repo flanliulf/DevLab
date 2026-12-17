@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="414" viewBox="0 0 960 414" role="img" aria-labelledby="title desc">
+  <title id="title">Orca 的两台客户端怎样连接同一台执行机</title>
+  <desc id="desc">B 用电脑访问链接通过 Tailscale 连接 A。C 单独配对，可以选仅限本地并使用同一私网，也可以选 Orca Relay。项目和进程始终留在 A 上。</desc>
+  <style>
+    text { font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#172f49 }
+    .head { font-size:18px; font-weight:600; fill:#52697e }
+    .main { font-size:23px; font-weight:650 }
+    .sub { font-size:18px; fill:#455c70 }
+    .link { stroke:#086b68; stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .icon { stroke:#244763; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; fill:none }
+    .bright { fill:#fff }
+  </style>
+  <rect width="960" height="414" rx="18" fill="#f3f6f9"/>
+  <text class="head" x="29" y="36">随身设备</text>
+  <text class="head" x="350" y="36">配对方式与网络</text>
+  <text class="head" x="726" y="36">办公室/家里的电脑</text>
+  <g fill="#fff" stroke="#cedae3" stroke-width="1.5">
+    <rect x="26" y="55" width="255" height="94" rx="13"/>
+    <rect x="26" y="176" width="255" height="212" rx="13"/>
+  </g>
+  <g class="icon">
+    <rect x="49" y="85" width="45" height="30" rx="3"/>
+    <path d="M44 120h55m-36-12h17"/>
+    <rect x="56" y="252" width="30" height="56" rx="6"/>
+    <path d="M67 299h8m-8-40h8"/>
+  </g>
+  <text class="main" x="113" y="96">B · 操作电脑</text>
+  <text class="sub" x="113" y="124">MacBook</text>
+  <text class="main" x="105" y="257">C · 移动端</text>
+  <text class="sub" x="105" y="287">手机或平板</text>
+  <text class="sub" x="105" y="317">两种方式选一种</text>
+  <g stroke-width="1.6">
+    <rect x="350" y="55" width="304" height="94" rx="13" fill="#e0f3ef" stroke="#85c3b9"/>
+    <rect x="350" y="176" width="304" height="94" rx="13" fill="#e0f3ef" stroke="#85c3b9"/>
+    <rect x="350" y="294" width="304" height="94" rx="13" fill="#fff1dd" stroke="#e1b879"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="main" x="502" y="96" style="fill:#075e5c">Tailscale 私网</text>
+    <text class="sub" x="502" y="125">用 A 创建的电脑访问链接</text>
+    <text class="main" x="502" y="217" style="fill:#075e5c">仅限本地</text>
+    <text class="sub" x="502" y="246">先加入同一私网，再扫码配对</text>
+    <text class="main" x="502" y="335" style="fill:#8a4906">Orca Relay</text>
+    <text class="sub" x="502" y="364">手机扫码，免装 Tailscale</text>
+  </g>
+  <g class="link">
+    <path d="M286 102H340m-9-7 9 7-9 7M659 102H714m-9-7 9 7-9 7"/>
+    <path d="M286 223H340m-9-7 9 7-9 7M659 223H714m-9-7 9 7-9 7"/>
+    <path d="M286 341H340m-9-7 9 7-9 7M659 341H714m-9-7 9 7-9 7" stroke="#a55d0b"/>
+  </g>
+  <rect x="724" y="55" width="210" height="333" rx="13" fill="#182f48"/>
+  <g class="icon" style="stroke:#acdfe1">
+    <rect x="791" y="99" width="76" height="52" rx="6"/>
+    <path d="m805 113 10 9-10 9m19 0h15M829 151v10m-17 1h34"/>
+    <rect x="791" y="173" width="76" height="12" rx="4"/>
+    <circle cx="854" cy="179" r="1.8" fill="#acdfe1" stroke="none"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="main bright" x="829" y="226">A · 执行机</text>
+    <text class="sub" x="829" y="255" style="fill:#d5e4ee">Mac mini</text>
+    <path d="M752 277H906" stroke="#4c667c"/>
+    <text class="sub bright" x="829" y="312">存放项目</text>
+    <text class="sub bright" x="829" y="341">运行终端和 Agent</text>
+  </g>
+</svg>

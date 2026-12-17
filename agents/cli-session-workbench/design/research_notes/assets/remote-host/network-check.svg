@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="374" viewBox="0 0 960 374" role="img" aria-labelledby="title desc">
+  <title id="title">同一手机供网与独立跨网验收</title>
+  <desc id="desc">左侧为现场记录，执行机 A 依赖手机 C 的热点，只退出手机应用。右侧为待测场景，A 使用家庭宽带，C 使用蜂窝数据，只让 C 离线后重连，A 始终保持在线。</desc>
+  <style>
+    text {font-family:"PingFang SC","Source Han Sans CN","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:19px;fill:#2b4960;text-anchor:middle}
+    .title {font-size:23px;font-weight:650;fill:#fff}
+    .label {font-size:20px; font-weight:600;fill:#172f49}
+    .action {font-size:19px;font-weight:600}
+    .icon {stroke:#284963;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <defs>
+    <g id="mac" class="icon">
+      <rect x="-34" y="-25" width="68" height="46" rx="5"/>
+      <path d="M-43 27H43m-51-1H8M-19-12l9 8-9 8M-3 4h18"/>
+    </g>
+    <g id="phone" class="icon">
+      <rect x="-17" y="-30" width="34" height="60" rx="6"/>
+      <path d="M-5-23H5M-4 22H4"/>
+    </g>
+  </defs>
+  <rect width="960" height="374" fill="#f3f6f9" rx="18"/>
+  <rect x="18" y="18" width="453" height="338" rx="13" fill="#fff" stroke="#cbdbe5"/>
+  <rect x="489" y="18" width="453" height="338" rx="13" fill="#fff" stroke="#cbdbe5"/>
+  <path d="M18 78V31Q18 18 31 18H458Q471 18 471 31V78Z" fill="#213e5c"/>
+  <path d="M489 78V31Q489 18 502 18H929Q942 18 942 31V78Z" fill="#086b68"/>
+  <text class="title" x="245" y="56">同一热点 · 已验证本地续跑</text>
+  <text class="title" x="716" y="56">独立网络 · 待验证跨网访问</text>
+  <rect x="38" y="98" width="413" height="152" rx="11" fill="#eef4fa" stroke="#9eb4cb" stroke-dasharray="6 5"/>
+  <text class="label" x="245" y="128">A 使用 C 的个人热点</text>
+  <use href="#mac" x="127" y="179"/>
+  <use href="#phone" x="364" y="179"/>
+  <g fill="none" stroke="#31587a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M329 180H189l9-7m-9 7 9 7"/>
+    <path d="M230 159q15-13 30 0M235 165q10-8 20 0M241 171q4-3 8 0"/>
+  </g>
+  <text x="258" y="206">共享网络</text>
+  <text x="127" y="235">A · 执行机</text>
+  <text x="364" y="235">C · 手机</text>
+  <g fill="#e8f7f4" stroke="#87b9b4" stroke-dasharray="6 5">
+    <rect x="509" y="98" width="156" height="152" rx="11"/>
+    <rect x="766" y="98" width="156" height="152" rx="11"/>
+  </g>
+  <text class="label" x="587" y="128">家庭宽带</text>
+  <text class="label" x="844" y="128">蜂窝数据</text>
+  <use href="#mac" x="587" y="179"/>
+  <use href="#phone" x="844" y="179"/>
+  <text x="587" y="235">A · 执行机</text>
+  <text x="844" y="235">C · 手机</text>
+  <path d="M756 180H675l9-7m-9 7 9 7" fill="none" stroke="#086b68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="715" y="162" style="fill:#086b68">跨网</text>
+  <text class="action" x="245" y="292">只退出 C 上的应用，保持热点开启</text>
+  <text x="245" y="326">关闭热点会同时影响 A 的网络</text>
+  <text class="action" x="716" y="292" style="fill:#086b68">只断开 C 的网络，A 全程在线</text>
+  <text x="716" y="326">C 恢复后再核对同一任务的结果</text>
+</svg>
