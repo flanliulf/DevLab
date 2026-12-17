@@ -36,6 +36,8 @@
 | [T3 Code、Pane、Happy、herdr](research_notes/开发工作台与终端深度拆解.md) | 42 项。轮次与变更、终端和审批、主动迁移、密文读取、按原生编号恢复 |
 | [近期体验与故障样本](research_notes/近期体验与故障样本.md) | 22 条去重后的 X 样本与公开问题。区分使用感受、故障报告与可定位的实现 |
 | [跨机历史专题](research_notes/参考项目分析.md) | 保留 12 月 7 日的调研与版本证据。完整产品范围按本次更新执行 |
+| [远程主机互联深挖](research_notes/远程主机互联深挖.md) | 从电脑和手机连接执行机，比较 SSH、WebSocket 与 Tailscale 的组合，核对设备配对、权限、换网重连和异地验收 |
+| [Agent 指令通信深挖](research_notes/Agent指令通信深挖.md) | 比较 ACP、Claude Agent SDK 与 Codex app-server 的接入方式，追踪会话恢复、指令投递、回执丢失和多端审批 |
 
 ## 三、从设计进入开发（Delivery Guide）
 
